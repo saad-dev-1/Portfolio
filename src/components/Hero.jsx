@@ -2,19 +2,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { FaGithub, FaInstagram, FaFacebookF, FaWhatsapp } from 'react-icons/fa6';
 import { ArrowRight, DownloadSimple } from '@phosphor-icons/react';
-import { projects } from '../data/projects';
 
 const socials = [
-  { label: 'GitHub', href: 'https://github.com/saad-dev-1', icon: <FaGithub size={18} />, hover: 'hover:text-white' },
-  { label: 'WhatsApp', href: 'https://wa.me/923424960779', icon: <FaWhatsapp size={18} />, hover: 'hover:text-[#25D366]' },
-  { label: 'Instagram', href: 'https://www.instagram.com/saadahm__x', icon: <FaInstagram size={18} />, hover: 'hover:text-[#E1306C]' },
-  { label: 'Facebook', href: 'https://www.facebook.com/share/1EHYdxkVJC/', icon: <FaFacebookF size={16} />, hover: 'hover:text-[#1877F2]' },
-];
-
-const stats = [
-  { value: `${projects.length}`, label: 'Products shipped' },
-  { value: '24h', label: 'Reply time' },
-  { value: '100%', label: 'Code on GitHub' },
+  { label: 'GitHub', href: 'https://github.com/saad-dev-1', icon: <FaGithub size={21} />, hover: 'hover:text-white' },
+  { label: 'WhatsApp', href: 'https://wa.me/923424960779', icon: <FaWhatsapp size={21} />, hover: 'hover:text-[#25D366]' },
+  { label: 'Instagram', href: 'https://www.instagram.com/saadahm__x', icon: <FaInstagram size={21} />, hover: 'hover:text-[#E1306C]' },
+  { label: 'Facebook', href: 'https://www.facebook.com/share/1EHYdxkVJC/', icon: <FaFacebookF size={19} />, hover: 'hover:text-[#1877F2]' },
 ];
 
 const roles = ['React & Laravel apps', 'E-commerce stores', 'AI tools & agents', 'Dashboards & APIs'];
@@ -165,8 +158,8 @@ const Hero = () => {
               </span>
             </motion.h1>
 
-            <motion.p {...rise(2)} className="mt-3 md:mt-4 text-[15px] sm:text-lg whitespace-nowrap lg:text-2xl text-gray-200 font-light tracking-wide">
-              Full-Stack Developer <span className="text-royal mx-2">|</span> <RotatingRole />
+            <motion.p {...rise(2)} className="mt-3 md:mt-4 text-[14px] sm:text-lg whitespace-nowrap lg:text-2xl text-gray-200 font-light tracking-wide">
+              Full-Stack Developer <span className="text-royal mx-1.5 sm:mx-2">|</span> <RotatingRole />
             </motion.p>
 
             <motion.p {...rise(3)} className="mt-4 md:mt-5 [@media(max-width:767px)_and_(max-height:700px)]:hidden text-sm sm:text-base lg:text-[17px] text-gray-400 leading-relaxed max-w-md lg:max-w-xl">
@@ -180,19 +173,12 @@ const Hero = () => {
 
             <motion.div
               {...rise(5)}
-              className="mt-8 [@media(min-height:760px)]:mt-10 pt-6 border-t border-white/10 w-full flex flex-col lg:flex-row items-center md:items-start lg:items-center justify-between gap-5"
+              className="mt-8 [@media(min-height:760px)]:mt-10 pt-6 border-t border-white/10 w-full flex flex-col sm:flex-row items-center justify-between gap-4"
             >
-              <dl className="flex gap-8 lg:gap-10">
-                {stats.map((s) => (
-                  <div key={s.label} className="text-center md:text-left">
-                    <dd className="font-serif text-2xl lg:text-3xl font-bold text-white">{s.value}</dd>
-                    <dt className="text-[11px] lg:text-xs uppercase tracking-wider text-gray-500 mt-1">{s.label}</dt>
-                  </div>
-                ))}
-              </dl>
-              <div className="flex items-center gap-5">
+              <span className="text-[11px] lg:text-xs uppercase tracking-[0.2em] font-semibold text-gray-500">Find me on</span>
+              <div className="flex items-center gap-3.5">
                 {socials.map((s) => (
-                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className={`text-gray-400 ${s.hover} hover:-translate-y-0.5 transition-all`}>
+                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} title={s.label} className={`w-12 h-12 rounded-full grid place-items-center text-gray-300 bg-white/[0.04] border border-white/10 ${s.hover} hover:bg-white/[0.08] hover:border-white/25 hover:-translate-y-1 transition-all duration-300`}>
                     {s.icon}
                   </a>
                 ))}
