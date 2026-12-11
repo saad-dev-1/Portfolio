@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saad Ahmad - CV</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #333; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  .page { width: 210mm; height: 297mm; display: grid; grid-template-columns: 68mm 1fr; overflow: hidden; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  /* Sidebar */
+  .side { background: #3a3a3a; color: #fff; }
+  .side .photo { padding: 15mm 0 9mm; display: flex; justify-content: center; border-bottom: 0.3mm solid #5a5a5a; }
+  .side .photo img { width: 44mm; height: 44mm; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+  .side .block { padding: 10mm 8mm 8mm; border-bottom: 0.3mm solid #5a5a5a; }
+  .side .block:last-child { border-bottom: 0; }
+  .side h3 { font-family: "Segoe UI", Arial, sans-serif; font-size: 11.5pt; font-weight: 700; letter-spacing: 0.18em; margin-bottom: 4mm; }
+  .side .item { margin-bottom: 3.2mm; font-size: 8.6pt; line-height: 1.35; font-weight: 400; color: #ececec; }
+  .side .item b { display: block; font-size: 8.6pt; font-weight: 700; color: #fff; }
+  .side p { font-size: 8.6pt; line-height: 1.5; color: #e9e9e9; }
+
+  /* Main */
+  .main { padding: 15mm 9mm 10mm 13mm; }
+  .name { font-family: "Segoe UI", Arial, sans-serif; font-size: 34pt; font-weight: 800; line-height: 1.02; color: #2f2f2f; letter-spacing: 0.01em; }
+  .role { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.8pt; font-weight: 700; letter-spacing: 0.22em; color: #666; margin-top: 3mm; }
+  .main h2 { font-family: "Segoe UI", Arial, sans-serif; font-size: 12.5pt; font-weight: 700; letter-spacing: 0.15em; color: #2f2f2f; padding-bottom: 1.6mm; border-bottom: 0.3mm solid #888; margin: 10mm 0 5mm; }
+  .main h2.first { margin-top: 0; }
+
+  .entry { display: grid; grid-template-columns: 30mm 1fr; position: relative; }
+  .entry .meta { font-size: 8pt; color: #777; line-height: 1.5; padding-right: 3mm; }
+  .entry .body { position: relative; padding: 0 0 5.2mm 7mm; border-left: 0.35mm solid #555; }
+  .entry .body::before { content: ""; position: absolute; left: -1.25mm; top: 1mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #333; }
+  .entry h4 { font-size: 9.6pt; font-weight: 700; color: #222; margin-bottom: 1.4mm; }
+  .entry ul { list-style: none; }
+  .entry li { position: relative; padding-left: 3.6mm; font-size: 8.4pt; line-height: 1.42; color: #444; margin-bottom: 1.1mm; }
+  .entry li::before { content: "•"; position: absolute; left: 0; color: #666; }
+  .entry .links { font-size: 8.1pt; color: #333; margin-top: 1.6mm; }
+  .entry .links b { color: #222; }
+  .entry .links a { color: #333; }
+  .entry .links span { white-space: nowrap; }
+  .entry .links span + span { margin-left: 3mm; }
+  .entry.edu .body { padding-bottom: 6mm; min-height: 24mm; }
+  .entry.edu p { font-size: 8.6pt; color: #444; }
+  .continued { font-size: 8pt; color: #888; margin-top: 2mm; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="page">
+  <aside class="side">
+    <div class="photo"><img src="photo.jpg" alt="Saad Ahmad"></div>
+
+    <div class="block">
+      <h3>CONTACT</h3>
+      <div class="item"><b>Phone:</b>+92 342 4960779</div>
+      <div class="item"><b>Email:</b><a href="mailto:sa1717595@gmail.com">sa1717595@gmail.com</a></div>
+      <div class="item"><b>Location:</b>Jauharabad, Pakistan</div>
+      <div class="item"><b>GitHub:</b><a href="https://github.com/saad-dev-1">github.com/saad-dev-1</a></div>
+      <div class="item"><b>Portfolio:</b><a href="https://saad-portfolio-saad-3d47.vercel.app">saad-portfolio-saad-3d47.vercel.app</a></div>
+    </div>
+
+    <div class="block">
+      <h3>PROFILE</h3>
+      <p>BS Computer Science student and Full Stack Developer who builds and deploys complete web products with React, Next.js, Laravel and Python. Shipped five projects: an AI content SaaS, an AI voice agent, an e-commerce platform, a client portal and a Shopify store, with authentication, REST APIs, admin panels, payments, invoicing and AI features. Seeking a junior developer role where I can contribute to real-world products and keep growing through practical work.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="name">SAAD<br>AHMAD</div>
+    <div class="role">JUNIOR FULL STACK DEVELOPER</div>
+
+    <h2 style="margin-top:9mm">SELECTED PROJECTS</h2>
+
+    <div class="entry">
+      <div class="meta">Laravel 13<br>React · Inertia.js<br>TypeScript<br>PostgreSQL<br>Google Gemini AI</div>
+      <div class="body">
+        <h4>Verbena — AI Content Studio (SaaS)</h4>
+        <ul>
+          <li>Built a SaaS where clients send content briefs, Google Gemini drafts them in the client's brand voice, editors refine them, and clients approve or request changes.</li>
+          <li>Brand-voice profiles and uploaded style guides steer every AI draft.</li>
+          <li>Client portal and admin panel with plans, invoices, payment review, team invites and reports.</li>
+          <li>One-click read-only demo for client and admin; deployed on Vercel with Neon PostgreSQL and automatic migrations on deploy.</li>
+        </ul>
+        <div class="links"><span><b>Live Demo:</b> <a href="https://verbena-three.vercel.app">verbena-three.vercel.app</a></span><span><b>GitHub:</b> <a href="https://github.com/saad-dev-1/VERBENA">Repository</a></span></div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">React 19<br>Laravel 12<br>PostgreSQL<br>Filament<br>Laravel Sanctum</div>
+      <div class="body">
+        <h4>Nexus Store — Full-Stack E-commerce Platform</h4>
+        <ul>
+          <li>Built a full-stack e-commerce platform with product browsing, carts, wishlists, coupons and customer orders.</li>
+          <li>Implemented authentication, profile management, multiple shipping addresses, order history and order tracking.</li>
+          <li>Developed multi-step checkout with Cash on Delivery and online payments, plus invoice PDFs and returns/refunds.</li>
+          <li>Built a Filament admin panel for products, categories, customers, orders, coupons, reviews and sales.</li>
+        </ul>
+        <div class="links"><span><b>Live Demo:</b> <a href="https://nexus-store-mu.vercel.app">nexus-store-mu.vercel.app</a></span><span><b>GitHub:</b> <a href="https://github.com/saad-dev-1/NEXUS/tree/main/frontend">Frontend</a> · <a href="https://github.com/saad-dev-1/NEXUS/tree/main/backend">Backend</a></span></div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">React 19<br>Laravel 12<br>PostgreSQL<br>Laravel Sanctum<br>Safepay</div>
+      <div class="body">
+        <h4>Klient — Full-Stack SaaS Client Management Platform</h4>
+        <ul>
+          <li>Built a platform for freelancers to manage clients, projects, Kanban tasks and invoices, with a client-facing portal.</li>
+          <li>Implemented authentication, password reset, multi-currency invoicing with tax and discount, PDF invoices and email.</li>
+          <li>Added file attachments and public progress-sharing links for clients without an account.</li>
+          <li>Free, Pro and Business plans billed through Safepay; overdue invoices handled by scheduled tasks; deployed on Vercel with Neon PostgreSQL.</li>
+        </ul>
+        <div class="links"><span><b>Live Demo:</b> <a href="https://klient-app.vercel.app">klient-app.vercel.app</a></span><span><b>GitHub:</b> <a href="https://github.com/saad-dev-1/KLIENT/tree/main/frontend">Frontend</a> · <a href="https://github.com/saad-dev-1/KLIENT/tree/main/backend">Backend</a></span></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page">
+  <aside class="side">
+    <div class="block" style="padding-top:15mm">
+      <h3>TECHNICAL SKILLS</h3>
+      <div class="item"><b>Frontend</b>HTML · CSS · JavaScript · TypeScript · React.js · Next.js · Inertia.js · Tailwind CSS · Bootstrap</div>
+      <div class="item"><b>Backend</b>PHP · Laravel · Python · FastAPI · REST APIs · Laravel Sanctum · Filament</div>
+      <div class="item"><b>Database</b>MySQL · PostgreSQL</div>
+      <div class="item"><b>AI</b>Google Gemini · LangGraph · Whisper · ElevenLabs · Groq</div>
+      <div class="item"><b>Tools</b>Git · GitHub · VS Code · Axios</div>
+      <div class="item"><b>Platforms</b>Shopify · Vercel · Neon</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <h2 class="first">SELECTED PROJECTS <span style="font-weight:400;letter-spacing:0.05em;color:#888;font-size:9pt">(continued)</span></h2>
+
+    <div class="entry">
+      <div class="meta">Next.js<br>Laravel 12<br>Python · FastAPI<br>LangGraph<br>MySQL · PostgreSQL</div>
+      <div class="body">
+        <h4>Orvello AI — AI Voice Agent for COD Order Confirmation</h4>
+        <ul>
+          <li>Built an AI agent that calls Cash on Delivery customers, confirms or cancels their orders, and updates each order automatically.</li>
+          <li>Speech-to-text with Whisper; replies understood by an LLM through LangGraph, with fallback from OpenAI to Groq to keyword rules.</li>
+          <li>Natural Urdu and English voice with ElevenLabs; calls run in the browser or on WhatsApp.</li>
+          <li>Next.js store and merchant dashboard on a Laravel API; call recordings and outcomes saved on every order.</li>
+        </ul>
+        <div class="links"><span><b>Live Demo:</b> <a href="https://orvello-ai.vercel.app">orvello-ai.vercel.app</a></span><span><b>GitHub:</b> <a href="https://github.com/saad-dev-1/ORVELLO-AI">Repository</a></span></div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">Shopify<br>Liquid<br>JavaScript<br>CSS<br>Dawn Theme</div>
+      <div class="body">
+        <h4>AANGAN — Custom Shopify Furniture Store</h4>
+        <ul>
+          <li>Designed and customized a premium furniture e-commerce storefront on Shopify using the Dawn theme as a foundation.</li>
+          <li>Developed custom Liquid sections for the hero, featured collection, categories, brand story and newsletter.</li>
+          <li>Built a responsive cart drawer, product galleries and layouts for mobile, tablet and desktop.</li>
+          <li>Implemented AJAX newsletter signup, WhatsApp support, and Cash on Delivery and Bank Transfer payment options.</li>
+        </ul>
+        <div class="links"><span><b>Live Demo:</b> <a href="https://aangan-dev.myshopify.com">aangan-dev.myshopify.com</a></span><span><b>GitHub:</b> <a href="https://github.com/saad-dev-1/AANGAN">Repository</a></span></div>
+      </div>
+    </div>
+
+    <h2>EDUCATION</h2>
+
+    <div class="entry edu">
+      <div class="meta">UNIVERSITY OF<br>SARGODHA,<br>PAKISTAN<br>2024 – 2028</div>
+      <div class="body">
+        <h4>BS Computer Science</h4>
+        <p>6th Semester · CGPA: 3.4</p>
+      </div>
+    </div>
+
+    <div class="entry edu">
+      <div class="meta">DPS &amp; IC,<br>JAUHARABAD<br>2023</div>
+      <div class="body">
+        <h4>FSc Pre-Medical</h4>
+        <p>92% Marks</p>
+      </div>
+    </div>
+  </main>
+</section>
+
+</body>
+</html>

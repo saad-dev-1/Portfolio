@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, GithubLogo, CheckCircle, Info, PhoneCall, Waveform, Warning, Lightning } from '@phosphor-icons/react';
+import { ArrowUpRight, GithubLogo, CheckCircle, Info, Warning, Lightning } from '@phosphor-icons/react';
 import { projects } from '../data/projects';
 import {
   SiReact, SiLaravel, SiTailwindcss, SiMysql, SiInertia, SiTypescript, SiShopify, SiJavascript,
@@ -29,88 +29,6 @@ const techIcons = {
 };
 
 const domain = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-
-/** Orvello has no public demo, so it shows what a confirmation call looks like. */
-function CallVisual() {
-  const lines = [
-    { who: 'agent', text: 'Assalam o alaikum! Main Orvello store se bol rahi hoon. Aap ka order #1042, 2 items, Rs 4,850, kal deliver hoga. Kya main confirm kar doon?' },
-    { who: 'customer', text: 'Haan ji, confirm kar dein. Bas address mein flat number 12 likh dein.' },
-    { who: 'agent', text: 'Zaroor. Flat 12 add kar diya hai, aur order confirm ho gaya. Shukriya!' },
-  ];
-  return (
-    <div className="relative rounded-2xl border border-white/10 bg-gradient-to-br from-[#0f1a3a] to-[#0a1128] shadow-2xl shadow-black/50 overflow-hidden">
-      <div className="flex items-center justify-between px-5 py-4 border-b border-white/5">
-        <div className="flex items-center gap-3">
-          <span className="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-            <PhoneCall size={20} weight="duotone" />
-          </span>
-          <div>
-            <div className="text-sm font-semibold text-white">AI confirmation call</div>
-            <div className="text-xs text-gray-400">Order #1042 · Cash on Delivery</div>
-          </div>
-        </div>
-        <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-400/10 rounded-full px-3 py-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live
-        </span>
-      </div>
-      <div className="p-5 space-y-3">
-        {lines.map((line, i) => (
-          <div key={i} className={`flex ${line.who === 'customer' ? 'justify-end' : 'justify-start'}`}>
-            <p
-              className={`max-w-[85%] text-[13px] leading-relaxed rounded-2xl px-4 py-2.5 ${
-                line.who === 'customer' ? 'bg-royal text-white rounded-br-md' : 'bg-white/[0.06] text-gray-200 rounded-bl-md'
-              }`}
-            >
-              {line.text}
-            </p>
-          </div>
-        ))}
-        <div className="flex items-center gap-2 pt-1 text-gray-500">
-          <Waveform size={20} className="text-emerald-400" />
-          <div className="flex items-end gap-[3px] h-5">
-            {[6, 12, 18, 9, 15, 20, 11, 7, 16, 10, 5, 13, 19, 8, 14].map((h, i) => (
-              <span key={i} className="w-[3px] rounded-full bg-emerald-400/60" style={{ height: h }} />
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="grid grid-cols-3 border-t border-white/5 text-center">
-        {[['Speech to text', 'Whisper'], ['Understanding', 'LLM + LangGraph'], ['Voice', 'ElevenLabs']].map(([k, v]) => (
-          <div key={k} className="py-3 px-2 border-r last:border-r-0 border-white/5">
-            <div className="text-[10px] uppercase tracking-wider text-gray-500">{k}</div>
-            <div className="text-xs sm:text-sm text-white mt-0.5">{v}</div>
-          </div>
-        ))}
-      </div>
-      <div className="absolute -bottom-px left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" />
-    </div>
-  );
-}
-
-/** What the merchant sees once the calls are done (desktop only, to fill the stage). */
-function OrderQueue() {
-  const rows = [
-    ['#1042', 'Ayesha K.', 'Rs 4,850', 'Confirmed', 'text-emerald-300 bg-emerald-400/10 border-emerald-400/30'],
-    ['#1041', 'Bilal R.', 'Rs 2,300', 'Address fixed', 'text-sky-300 bg-sky-400/10 border-sky-400/30'],
-    ['#1040', 'Unknown', 'Rs 7,990', 'Cancelled', 'text-rose-300 bg-rose-400/10 border-rose-400/30'],
-  ];
-  return (
-    <div className="rounded-2xl border border-white/10 bg-[#0a1128]/90 shadow-2xl shadow-black/50 overflow-hidden">
-      <div className="flex items-center justify-between px-5 py-3 border-b border-white/5">
-        <span className="text-xs font-semibold text-white">Today's COD orders</span>
-        <span className="text-[10px] uppercase tracking-widest text-gray-500">Updated by the agent</span>
-      </div>
-      {rows.map(([id, name, total, status, tone]) => (
-        <div key={id} className="grid grid-cols-[44px_1fr_auto] sm:grid-cols-[60px_1fr_auto_auto] items-center gap-3 sm:gap-4 px-4 sm:px-5 py-2.5 border-b last:border-b-0 border-white/5 text-[13px]">
-          <span className="text-gray-500 font-mono text-xs">{id}</span>
-          <span className="text-gray-300">{name}</span>
-          <span className="hidden sm:inline text-gray-400 text-xs">{total}</span>
-          <span className={`text-[10px] font-bold uppercase tracking-wider border rounded-full px-2.5 py-0.5 ${tone}`}>{status}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 /** A browser window whose screenshot fills whatever height the tile has. */
 function Browser({ src, alt, url, live = false, label, accent, className = '' }) {
@@ -152,7 +70,6 @@ function Stage({ project }) {
     >
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" aria-hidden />
 
-      {images ? (
         <div className="relative h-full min-h-[340px] sm:min-h-[520px] lg:min-h-0 grid grid-cols-[1fr_0.36fr] grid-rows-[1.25fr_1fr] gap-2.5 sm:gap-4">
           <Browser
             className="col-span-2"
@@ -173,12 +90,6 @@ function Stage({ project }) {
             />
           </div>
         </div>
-      ) : (
-        <div className="relative h-full flex flex-col justify-center gap-4 max-w-[560px] mx-auto">
-          <CallVisual />
-          <OrderQueue />
-        </div>
-      )}
     </div>
   );
 }
