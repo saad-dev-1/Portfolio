@@ -52,7 +52,7 @@ const Skills = () => {
                 </motion.div>
               ))}
             </div>
-            <p className="text-gray-500 text-xs md:text-sm mt-5 md:mt-6 italic">From pixel-perfect UIs to robust backend architectures.</p>
+            <p className="text-gray-500 text-xs md:text-sm mt-5 md:mt-6 italic">Learned by shipping real products, not by following tutorials.</p>
           </motion.div>
 
           {/* Experience */}

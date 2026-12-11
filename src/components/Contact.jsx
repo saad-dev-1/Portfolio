@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { PaperPlaneRight, EnvelopeSimple, Phone, MapPin, CheckCircle, WarningCircle } from '@phosphor-icons/react';
+import { PaperPlaneRight, EnvelopeSimple, MapPin, CheckCircle, WarningCircle } from '@phosphor-icons/react';
 
 const Contact = () => {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
@@ -23,7 +23,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-16 md:py-24 bg-[#F8FAFC] relative overflow-hidden">
+    <section id="contact" className="pt-12 pb-16 md:pt-16 md:pb-24 bg-[#F8FAFC] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 xl:gap-24">
           
@@ -34,10 +34,10 @@ const Contact = () => {
               <span className="text-royal font-sans text-xs md:text-sm tracking-widest uppercase font-bold">Get in touch</span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#0A1128] mb-4 md:mb-6">Let's discuss your <br /><span className="italic text-royal">next project.</span></h2>
-            <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-8 md:mb-10 max-w-md">Have a question or want to work together? Leave a message and I'll get back to you as soon as possible.</p>
+            <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-8 md:mb-10 max-w-md">A store, a SaaS, a dashboard or an AI feature. Tell me what you're building and I'll come back with a clear plan, timeline and price.</p>
 
             <div className="space-y-4 md:space-y-6">
-              {[{ icon: <EnvelopeSimple size={20} />, label: "Email", value: "sa1717595@gmail.com", href: "mailto:sa1717595@gmail.com" }, { icon: <Phone size={20} />, label: "WhatsApp / Phone", value: "+92 342 4960779", href: "https://wa.me/923424960779" }, { icon: <MapPin size={20} />, label: "Location", value: "Jauharabad, Pakistan" }].map((item, i) => (
+              {[{ icon: <EnvelopeSimple size={20} />, label: "Email", value: "sa1717595@gmail.com", href: "mailto:sa1717595@gmail.com" }, { icon: <MapPin size={20} />, label: "Based in", value: "Jauharabad, Pakistan · Works remotely" }].map((item, i) => (
                 <div key={i} className="flex items-center space-x-4">
                   <div className="w-10 h-10 md:w-12 md:h-12 bg-white shadow-sm border border-gray-200 rounded-full flex items-center justify-center text-royal">{item.icon}</div>
                   <div>

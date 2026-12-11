@@ -1,49 +1,46 @@
 import { motion } from 'framer-motion';
 import { FaWhatsapp } from 'react-icons/fa6';
-import { EnvelopeSimple, ArrowRight } from '@phosphor-icons/react';
+import { ArrowDown } from '@phosphor-icons/react';
 
-/** One clear ask before the contact form: tell me about the project. */
+/** A quick way to talk before the contact form: WhatsApp, or scroll to the form. */
 const CallToAction = () => (
-  <section className="bg-ice px-5 md:px-12 pt-16 md:pt-24">
+  <section className="relative z-20 bg-[#F8FAFC] pt-16 md:pt-20">
+    <div className="max-w-7xl mx-auto px-5 md:px-12">
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.7 }}
-      className="relative max-w-7xl mx-auto overflow-hidden rounded-[2rem] bg-gradient-to-br from-royal via-blue-700 to-navy px-6 py-14 sm:px-12 md:py-20 text-center text-white shadow-2xl shadow-royal/30"
+      transition={{ duration: 0.6 }}
+      className="rounded-[1.5rem] bg-white border border-gray-100 shadow-[0_12px_40px_rgba(10,17,40,0.06)] px-6 py-6 sm:px-8 md:px-10 md:py-7 flex flex-col md:flex-row md:items-center justify-between gap-6"
     >
-      <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 -right-20 w-96 h-96 rounded-full bg-sky-300/20 blur-3xl pointer-events-none" />
-      <div className="absolute inset-0 hero-grid opacity-60 pointer-events-none" />
-
-      <div className="relative">
-        <span className="inline-block text-xs font-bold uppercase tracking-[0.25em] text-blue-100/80">Have a project in mind?</span>
-        <h2 className="mt-4 font-serif text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
-          Let's build it <span className="italic text-sky-200">together.</span>
-        </h2>
-        <p className="mt-5 text-base sm:text-lg text-blue-50/85 max-w-2xl mx-auto">
-          A store, a SaaS, a dashboard or an AI feature. Tell me what you need and I'll reply within a day
-          with a clear plan, timeline and price.
-        </p>
-        <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <a
-            href="https://wa.me/923424960779?text=Hi%20Saad%2C%20I%20have%20a%20project%20in%20mind."
-            target="_blank"
-            rel="noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white text-navy font-semibold px-7 py-4 hover:bg-blue-50 transition-colors shadow-lg"
-          >
-            <FaWhatsapp size={20} className="text-[#25D366]" /> Chat on WhatsApp
-          </a>
-          <a
-            href="#contact"
-            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/40 hover:bg-white/10 font-semibold px-7 py-4 transition-colors"
-          >
-            <EnvelopeSimple size={20} /> Send a message
-            <ArrowRight weight="bold" className="group-hover:translate-x-1 transition-transform" />
-          </a>
+      <div className="flex items-center gap-4 md:gap-5">
+        <div className="relative shrink-0">
+          <img src="/saad-ahmad-square.webp" alt="Saad Ahmad" width="56" height="56" loading="lazy" className="w-12 h-12 md:w-14 md:h-14 rounded-2xl object-cover ring-4 ring-royal/10" />
+          <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+        </div>
+        <div>
+          <p className="font-serif text-xl md:text-2xl font-bold text-[#0A1128]">Have a project in mind?</p>
+          <p className="mt-1 text-sm text-gray-500">Rather talk it through first? Message me on WhatsApp. I reply within a day.</p>
         </div>
       </div>
+      <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+        <a
+          href="https://wa.me/923424960779?text=Hi%20Saad%2C%20I%20have%20a%20project%20in%20mind."
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-royal hover:bg-blue-600 text-white text-sm font-semibold px-6 py-3 shadow-[0_8px_20px_rgba(37,99,235,0.3)] transition-colors"
+        >
+          <FaWhatsapp size={18} /> Chat on WhatsApp
+        </a>
+        <a
+          href="#contact"
+          className="group inline-flex items-center justify-center gap-2 rounded-full border border-gray-200 hover:border-royal/40 text-[#0A1128] text-sm font-semibold px-6 py-3 transition-colors"
+        >
+          Use the form <ArrowDown weight="bold" className="group-hover:translate-y-0.5 transition-transform" />
+        </a>
+      </div>
     </motion.div>
+    </div>
   </section>
 );
 
