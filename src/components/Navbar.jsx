@@ -8,7 +8,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -16,7 +16,7 @@ const Navbar = () => {
 
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-      scrolled ? 'bg-navy/90 backdrop-blur-md py-3 md:py-4 shadow-lg' : 'bg-transparent py-5 md:py-6'
+      scrolled ? 'bg-navy/95 py-3 md:py-4 shadow-lg' : 'bg-transparent py-5 md:py-6'
     }`}>
       {/* px-5 for small screens, px-12 for desktop */}
       <div className="max-w-7xl mx-auto px-5 md:px-12 flex justify-between items-center">

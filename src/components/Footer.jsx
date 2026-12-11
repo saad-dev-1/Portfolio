@@ -16,7 +16,7 @@ const Footer = () => {
 
   return (
     <footer className="relative bg-[#050a1c] text-white border-t border-white/5 overflow-hidden">
-      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[260px] bg-royal/10 blur-[120px] rounded-full pointer-events-none" aria-hidden />
+      <div className="absolute -top-48 left-1/2 -translate-x-1/2 w-[900px] h-[480px] rounded-full pointer-events-none" style={{ background: 'radial-gradient(closest-side, rgba(37,99,235,0.10), transparent)' }} aria-hidden />
 
       <div className="relative max-w-7xl mx-auto px-5 md:px-12 py-12 md:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
         {/* Brand */}

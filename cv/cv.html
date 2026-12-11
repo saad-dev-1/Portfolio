@@ -21,6 +21,12 @@
   .side .item { margin-bottom: 3.2mm; font-size: 8.6pt; line-height: 1.35; font-weight: 400; color: #ececec; }
   .side .item b { display: block; font-size: 8.6pt; font-weight: 700; color: #fff; }
   .side p { font-size: 8.6pt; line-height: 1.5; color: #e9e9e9; }
+  .side p + p { margin-top: 2.5mm; }
+  .skill-group { margin-bottom: 4.2mm; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group .label { font-size: 7.4pt; font-weight: 700; letter-spacing: 0.16em; color: #bdbdbd; margin-bottom: 1.8mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+  .chips span { font-size: 8pt; color: #fff; border: 0.3mm solid #6b6b6b; border-radius: 99px; padding: 0.7mm 2.4mm; line-height: 1.3; }
 
   /* Main */
   .main { padding: 13mm 9mm 8mm 13mm; }
@@ -60,12 +66,14 @@
       <div class="item"><b>Email:</b><a href="mailto:sa1717595@gmail.com">sa1717595@gmail.com</a></div>
       <div class="item"><b>Location:</b>Jauharabad, Pakistan</div>
       <div class="item"><b>GitHub:</b><a href="https://github.com/saad-dev-1">github.com/saad-dev-1</a></div>
-      <div class="item"><b>Portfolio:</b><a href="https://saad-portfolio-saad-3d47.vercel.app">saad-portfolio-saad-3d47.vercel.app</a></div>
+      <div class="item"><b>Portfolio:</b><a href="https://saadahmad-pk.vercel.app">saadahmad-pk.vercel.app</a></div>
     </div>
 
     <div class="block">
       <h3>PROFILE</h3>
-      <p>Full Stack Developer and BS Computer Science student who builds and ships complete products. My five projects are all live online: an AI voice agent that confirms Cash on Delivery orders, an AI content SaaS, a client portal for freelancers, an e-commerce store and a Shopify store. I work across React, Next.js, Laravel and Python, with REST APIs, payments, PDF invoicing, AI integrations and automated tests, and deploy on Vercel with PostgreSQL. Seeking a junior developer role where I can contribute to real-world products and keep growing through practical work.</p>
+      <p>Junior full-stack developer and BS Computer Science student at the University of Sargodha. I build complete web products, from the database and API to the interface and deployment.</p>
+      <p>I have built and shipped five products: an AI voice agent, an AI content SaaS, a client portal, an e-commerce store and a Shopify store. Each one is live, with its code public on GitHub.</p>
+      <p>I work mainly with React, Next.js, Laravel and Python, and I am looking for a junior developer role or freelance projects where I can keep building real products.</p>
     </div>
   </aside>
 
@@ -78,12 +86,12 @@
     <div class="entry">
       <div class="meta">Next.js 16<br>Laravel 12<br>Python · FastAPI<br>LangGraph<br>OpenAI · Whisper<br>ElevenLabs<br>PostgreSQL</div>
       <div class="body">
-        <h4>ORVELLO — AI Voice Agent for COD Orders</h4>
+        <h4>ORVELLO AI — AI Voice Agent for COD Orders</h4>
         <ul>
-          <li>Built an AI agent that calls Cash on Delivery customers in Urdu or English, then confirms, cancels or corrects each order in real time.</li>
-          <li>Speech-to-text with Whisper (Groq); replies understood by OpenAI GPT through LangGraph with structured output, falling back to Groq and keyword rules so a call never stalls; natural voice with ElevenLabs.</li>
+          <li>An AI agent that calls Cash on Delivery customers in Urdu or English and confirms, cancels or corrects each order during the call.</li>
+          <li>Voice pipeline in Python: Whisper speech-to-text, OpenAI GPT through LangGraph with structured output, a Groq and keyword fallback so a call never stalls, and ElevenLabs voice.</li>
           <li>WhatsApp order messages and reminders (GREEN-API), automatic call retries, and holds for repeat cancellers and wrong numbers.</li>
-          <li>Next.js storefront and merchant dashboard (orders, customers, analytics, recordings and transcripts) on a Laravel API; 49 automated tests; live on Vercel with Neon PostgreSQL.</li>
+          <li>Next.js storefront and merchant dashboard (orders, analytics, call recordings and transcripts) on a Laravel API; 109 automated tests across Laravel and Python.</li>
         </ul>
         <div class="links"><span><b>Live:</b> <a href="https://orvello-ai.vercel.app">orvello-ai.vercel.app</a></span><span><b>Code:</b> <a href="https://github.com/saad-dev-1/ORVELLO-AI">github.com/saad-dev-1/ORVELLO-AI</a></span></div>
       </div>
@@ -94,10 +102,10 @@
       <div class="body">
         <h4>VERBENA — AI Content Studio (SaaS)</h4>
         <ul>
-          <li>Built an AI content SaaS: clients brief blog posts, social posts and emails, and Google Gemini drafts them in each client's brand voice, keywords and uploaded style guide.</li>
+          <li>An AI content SaaS: clients brief blog posts, social posts and emails, and Google Gemini drafts them in each client's brand voice and style guide.</li>
           <li>Review flow from draft to approved to published, with change requests and public share pages.</li>
-          <li>Plan limits, invoices and local payments (bank transfer, JazzCash, Easypaisa) with proof upload and admin approval; team roles, support desk, referrals and monthly reports.</li>
-          <li>Admin panel with revenue dashboard and content queue; queued AI generation with multi-model fallback; 57 feature tests; one-click client and admin demo.</li>
+          <li>Subscription plans, invoices and local payments (bank transfer, JazzCash, Easypaisa) with proof upload and admin approval; team roles and a support desk.</li>
+          <li>Admin panel with a revenue dashboard and content queue; queued AI generation with model fallback; 57 feature tests; one-click client and admin demo.</li>
         </ul>
         <div class="links"><span><b>Live:</b> <a href="https://verbena-three.vercel.app">verbena-three.vercel.app</a></span><span><b>Code:</b> <a href="https://github.com/saad-dev-1/VERBENA">github.com/saad-dev-1/VERBENA</a></span></div>
       </div>
@@ -108,7 +116,7 @@
       <div class="body">
         <h4>KLIENT — Client Portal for Freelancers (SaaS)</h4>
         <ul>
-          <li>Built a portal for clients, projects, drag-and-drop Kanban tasks and invoices, with a public link where clients follow progress and approve or request changes without an account.</li>
+          <li>A portal for clients, projects, drag-and-drop Kanban tasks and invoices, with a public link where clients follow progress and approve work without an account.</li>
           <li>Invoices with discount and tax in six currencies, PDF download, email with the PDF attached, and automatic overdue status.</li>
           <li>Free, Pro and Business plans enforced by the API and billed through Safepay with an HMAC-signed webhook.</li>
           <li>Ctrl+K command palette, dark mode and phone layout; Laravel policies and rate limits; 47 tests with GitHub Actions CI; a demo workspace that resets nightly.</li>
@@ -124,20 +132,22 @@
   <aside class="side">
     <div class="block" style="padding-top:15mm">
       <h3>TECHNICAL SKILLS</h3>
-      <div class="item"><b>Frontend</b>HTML · CSS · JavaScript · TypeScript · React.js · Next.js · Inertia.js · Tailwind CSS · Bootstrap</div>
-      <div class="item"><b>Backend</b>PHP · Laravel · Python · FastAPI · REST APIs · Laravel Sanctum</div>
-      <div class="item"><b>Database</b>PostgreSQL · MySQL</div>
-      <div class="item"><b>AI</b>OpenAI · Google Gemini · LangGraph · Whisper · ElevenLabs · Groq</div>
-      <div class="item"><b>Integrations</b>Safepay · WhatsApp (GREEN-API) · DomPDF · Email</div>
-      <div class="item"><b>Testing &amp; Tools</b>PHPUnit · GitHub Actions · Git · GitHub · VS Code · Axios</div>
-      <div class="item"><b>Platforms</b>Vercel · Neon · Shopify</div>
+      <div class="skill-group"><div class="label">FRONTEND</div><div class="chips"><span>React</span><span>Next.js</span><span>TypeScript</span><span>JavaScript</span><span>Tailwind CSS</span></div></div>
+      <div class="skill-group"><div class="label">BACKEND</div><div class="chips"><span>PHP</span><span>Laravel</span><span>Python</span><span>FastAPI</span><span>REST APIs</span></div></div>
+      <div class="skill-group"><div class="label">DATABASE</div><div class="chips"><span>PostgreSQL</span><span>MySQL</span></div></div>
+      <div class="skill-group"><div class="label">INTEGRATIONS</div><div class="chips"><span>Payments</span><span>WhatsApp</span><span>PDF invoices</span><span>Email</span><span>AI APIs</span></div></div>
     </div>
 
     <div class="block">
       <h3>HIGHLIGHTS</h3>
       <div class="item"><b>5 products live</b>Each one has a public demo and its code on GitHub.</div>
-      <div class="item"><b>180+ automated tests</b>Across Orvello, Verbena, Klient and NEXUS.</div>
-      <div class="item"><b>Design to deploy</b>Database, API, interface, hosting and CI, built end to end.</div>
+      <div class="item"><b>240+ automated tests</b>Across Orvello, Verbena, Klient and NEXUS.</div>
+      <div class="item"><b>End to end</b>Database, API, interface, hosting and CI, built by me.</div>
+    </div>
+
+    <div class="block">
+      <h3>LANGUAGES</h3>
+      <div class="item">English · Urdu</div>
     </div>
   </aside>
 
@@ -149,7 +159,7 @@
       <div class="body">
         <h4>NEXUS — Full-Stack E-commerce Store</h4>
         <ul>
-          <li>Built an online store for tech accessories: catalog with search, filters and sorting, product reviews, and a guest cart and wishlist that sync to the account on login.</li>
+          <li>An online store for tech accessories: catalog with search, filters and sorting, product reviews, and a guest cart and wishlist that sync to the account on login.</li>
           <li>Cash on Delivery checkout in a database transaction (stock locked and reduced, coupon counted), order tracking, PDF invoices and confirmation emails.</li>
           <li>Admin panel with a revenue chart, low-stock alerts, order workflow and product management, plus a one-click read-only admin demo.</li>
           <li>REST API with Sanctum auth and rate limits; 34 tests with GitHub Actions CI; live on Vercel with Neon PostgreSQL.</li>
@@ -168,7 +178,7 @@
           <li>Live store redesigned on Shopify's Horizon theme: a lighter cream look with category cards and a trust bar.</li>
           <li>Mobile cart drawer that fits a 375px phone, swipeable product gallery, responsive images, Cash on Delivery and Bank Transfer, and WhatsApp support.</li>
         </ul>
-        <div class="links"><span><b>Live:</b> <a href="https://aangan-dev.myshopify.com">aangan-dev.myshopify.com</a></span><span><b>Code:</b> <a href="https://github.com/saad-dev-1/AANGAN">github.com/saad-dev-1/AANGAN</a></span></div>
+        <div class="links"><span><b>Live:</b> <a href="https://aangan-dev.myshopify.com">aangan-dev.myshopify.com</a> (password: aangan2026)</span><span><b>Code:</b> <a href="https://github.com/saad-dev-1/AANGAN">github.com/saad-dev-1/AANGAN</a></span></div>
       </div>
     </div>
 

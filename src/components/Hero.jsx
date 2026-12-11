@@ -129,8 +129,8 @@ const Hero = () => {
 
       {/* ===== Desktop light and grid ===== */}
       <div className="hidden md:block absolute inset-0 pointer-events-none" aria-hidden>
-        <div className="absolute top-1/4 -left-40 w-[560px] h-[560px] bg-royal/25 rounded-full blur-[150px]" />
-        <div className="absolute -bottom-40 right-0 w-[480px] h-[480px] bg-blue-500/10 rounded-full blur-[130px]" />
+        <div className="absolute top-1/4 -left-40 w-[760px] h-[760px] rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(37,99,235,0.22), transparent)' }} />
+        <div className="absolute -bottom-40 right-0 w-[660px] h-[660px] rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(59,130,246,0.09), transparent)' }} />
         <div className="absolute inset-0 hero-grid [mask-image:radial-gradient(ellipse_75%_70%_at_50%_45%,#000_40%,transparent_100%)]" />
         <motion.div className="absolute inset-0" style={{ background: spotlight }} />
       </div>

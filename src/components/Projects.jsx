@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, GithubLogo, Info, Warning, Check } from '@phosphor-icons/react';
 import { projects } from '../data/projects';
 import {
@@ -47,7 +47,7 @@ function Screens({ project }) {
 
   return (
     <div className="relative">
-      <div className="absolute -inset-8 rounded-[3rem] blur-3xl opacity-60 pointer-events-none" style={{ background: `radial-gradient(60% 60% at 50% 40%, ${project.accent}33, transparent 70%)` }} aria-hidden />
+      <div className="absolute -inset-16 pointer-events-none" style={{ background: `radial-gradient(closest-side, ${project.accent}26, transparent)` }} aria-hidden />
 
       <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0d1530] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
         <div className="flex items-center gap-2 px-4 h-9 bg-[#111a38] border-b border-white/5">
@@ -152,7 +152,7 @@ function Story({ project, number }) {
           target="_blank"
           rel="noreferrer"
           className="group/btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-[#0A1128] transition-transform hover:-translate-y-0.5"
-          style={{ background: project.accent, boxShadow: `0 10px 30px -8px ${project.accent}99` }}
+          style={{ background: project.accent, boxShadow: `0 6px 16px -10px ${project.accent}80` }}
         >
           Open live demo <ArrowUpRight weight="bold" className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
         </a>
@@ -166,7 +166,7 @@ function Story({ project, number }) {
         </a>
       </div>
       {project.note && (
-        <p className="mt-3 flex items-center gap-1.5 text-xs text-gray-500">
+        <p className="mt-3.5 flex items-center gap-1.5 text-xs text-gray-400">
           <Info size={13} className="shrink-0" /> {project.note}
         </p>
       )}
@@ -175,17 +175,8 @@ function Story({ project, number }) {
 }
 
 const Projects = () => {
-  const sectionRef = useRef(null);
-  const near = useInView(sectionRef, { once: true, margin: '600px 0px' });
-
-  // Warm the cache so switching screens never waits on an image.
-  useEffect(() => {
-    if (!near) return;
-    projects.forEach((p) => p.gallery.forEach((g) => { new Image().src = g.src; }));
-  }, [near]);
-
   return (
-    <section id="projects" ref={sectionRef} className="relative bg-navy overflow-hidden py-20 md:py-28">
+    <section id="projects" className="relative bg-navy overflow-hidden py-20 md:py-28">
       <div className="absolute inset-0 hero-grid opacity-40 pointer-events-none" aria-hidden />
 
       <div className="relative max-w-7xl mx-auto px-5 md:px-12">

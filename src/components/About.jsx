@@ -5,7 +5,7 @@ const About = () => {
   return (
     <section id="about" className="py-16 md:py-24 bg-[#F8FAFC] text-[#0f172a] relative overflow-hidden">
       
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-royal/5 blur-[100px] rounded-full pointer-events-none"></div>
+      <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-3/4 h-64 rounded-full pointer-events-none" style={{ background: 'radial-gradient(closest-side, rgba(37,99,235,0.05), transparent)' }}></div>
 
       <div className="max-w-7xl mx-auto px-5 md:px-12 relative z-10">
         

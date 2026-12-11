@@ -33,7 +33,7 @@ const promises = [
 
 const Process = () => (
   <section className="py-20 md:py-28 bg-navy relative overflow-hidden">
-    <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-royal/10 blur-[140px] rounded-full pointer-events-none" />
+    <div className="absolute -top-60 left-1/2 -translate-x-1/2 w-[1000px] h-[680px] rounded-full pointer-events-none" style={{ background: 'radial-gradient(closest-side, rgba(37,99,235,0.10), transparent)' }} />
 
     <div className="max-w-7xl mx-auto px-5 md:px-12 relative z-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
