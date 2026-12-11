@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Large screens tall enough to give the projects stage its full 16:10 screen. */
+@custom-variant tall (@media (min-width: 1024px) and (min-height: 800px));
+
 @theme {
   --color-navy: #0A1128;
   --color-royal: #2563EB;
@@ -57,12 +60,6 @@ body::before {
 ::-webkit-scrollbar-track { background: #0A1128; }
 ::-webkit-scrollbar-thumb { background: #2563EB; border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: #1d4ed8; }
-
-/* Make images scale properly */
-img {
-  max-width: 100%;
-  height: auto;
-}
 
 /* =========================================
    MOBILE LAYOUT SWITCHER (Bulletproof)
