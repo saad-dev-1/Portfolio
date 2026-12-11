@@ -54,12 +54,9 @@ const About = () => {
               </p>
 
               {/* Bio */}
-              <div className="space-y-3 text-[14px] md:text-[15px] text-gray-600 leading-[1.8]">
+              <div className="text-[14px] md:text-[15px] text-gray-600 leading-[1.8]">
                 <p>
-                  I'm in my 6th semester of Computer Science at the University of Sargodha, but most of what I know comes from building real things, breaking them and building them again.
-                </p>
-                <p>
-                  I work across the whole stack with React, Next.js and Laravel, so the screens look clean and the backend holds up. This year I shipped an AI content studio, an AI agent that calls customers to confirm orders, an online store and a client portal, all live on the web.
+                  I'm in my 6th semester of Computer Science at the University of Sargodha, but most of what I know comes from building real things, breaking them and building them again. I work across the whole stack with React, Next.js and Laravel, so the screens look clean and the backend holds up. This year I shipped an AI content studio, an AI agent that calls customers to confirm orders, an online store and a client portal, all live on the web.
                 </p>
               </div>
             </div>
