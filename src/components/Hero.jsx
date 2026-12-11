@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { FaGithub, FaInstagram, FaFacebookF, FaWhatsapp } from 'react-icons/fa6';
 import { ArrowRight, DownloadSimple } from '@phosphor-icons/react';
 import { projects } from '../data/projects';
@@ -14,8 +14,38 @@ const socials = [
 const stats = [
   { value: `${projects.length}`, label: 'Products shipped' },
   { value: `${projects.filter((p) => p.liveLink).length}`, label: 'Live demos' },
-  { value: 'A–Z', label: 'Design to deploy' },
+  { value: '100%', label: 'Code on GitHub' },
 ];
+
+const roles = ['React & Laravel apps', 'Online stores', 'AI tools & agents', 'Dashboards & APIs'];
+
+// Cycles through what I build, one phrase every few seconds.
+function RotatingRole() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setI((n) => (n + 1) % roles.length), 2600);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <span className="relative inline-grid justify-items-center md:justify-items-start overflow-hidden align-bottom text-white font-normal">
+      {/* invisible longest phrase keeps the width steady */}
+      <span className="invisible col-start-1 row-start-1 whitespace-nowrap">React &amp; Laravel apps</span>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={roles[i]}
+          initial={{ y: '100%', opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: '-100%', opacity: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="col-start-1 row-start-1 whitespace-nowrap"
+        >
+          {roles[i]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
 
 // Each line of the hero rises into place, one after another.
 const rise = (i) => ({
@@ -59,12 +89,18 @@ const Hero = () => {
   const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-6, 6]), spring);
   const shiftX = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), spring);
   const shiftY = useSpring(useTransform(my, [-0.5, 0.5], [-10, 10]), spring);
+  // Soft spotlight that follows the cursor across the hero
+  const px = useMotionValue(-1000);
+  const py = useMotionValue(-1000);
+  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${px}px ${py}px, rgba(37,99,235,0.16), transparent 70%)`;
 
   const onMove = (e) => {
     const r = ref.current?.getBoundingClientRect();
     if (!r) return;
     mx.set((e.clientX - r.left) / r.width - 0.5);
     my.set((e.clientY - r.top) / r.height - 0.5);
+    px.set(e.clientX - r.left);
+    py.set(e.clientY - r.top);
   };
 
   return (
@@ -72,7 +108,7 @@ const Hero = () => {
       id="home"
       ref={ref}
       onMouseMove={onMove}
-      onMouseLeave={() => { mx.set(0); my.set(0); }}
+      onMouseLeave={() => { mx.set(0); my.set(0); px.set(-1000); py.set(-1000); }}
       className="relative overflow-hidden min-h-[100svh] flex flex-col"
     >
       {/* ===== Mobile: the photo fills the screen, words sit on the lower half ===== */}
@@ -93,11 +129,12 @@ const Hero = () => {
       <div className="hidden md:block absolute inset-0 pointer-events-none" aria-hidden>
         <div className="absolute top-1/4 -left-40 w-[560px] h-[560px] bg-royal/25 rounded-full blur-[150px]" />
         <div className="absolute -bottom-40 right-0 w-[480px] h-[480px] bg-blue-500/10 rounded-full blur-[130px]" />
-        <div className="absolute inset-0 hero-grid" />
+        <div className="absolute inset-0 hero-grid [mask-image:radial-gradient(ellipse_75%_70%_at_50%_45%,#000_40%,transparent_100%)]" />
+        <motion.div className="absolute inset-0" style={{ background: spotlight }} />
       </div>
 
       <div className="relative z-10 flex-1 flex items-end md:items-center max-w-7xl mx-auto w-full px-5 md:px-10 lg:px-12 pt-24 pb-10 md:pt-24 md:pb-12">
-        <div className="w-full grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] lg:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-16 items-center">
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-6 xl:gap-10 items-center">
           {/* Words */}
           <div className="text-center md:text-left flex flex-col items-center md:items-start">
             <motion.div {...rise(0)} className="md:hidden mb-5">
@@ -119,8 +156,8 @@ const Hero = () => {
               </span>
             </motion.h1>
 
-            <motion.p {...rise(2)} className="mt-3 md:mt-4 text-base sm:text-lg lg:text-2xl text-gray-200 font-light tracking-wide">
-              Full-Stack Developer <span className="text-royal mx-2">|</span> React, Laravel & AI
+            <motion.p {...rise(2)} className="mt-3 md:mt-4 text-[15px] sm:text-lg whitespace-nowrap lg:text-2xl text-gray-200 font-light tracking-wide">
+              Full-Stack Developer <span className="text-royal mx-2">|</span> <RotatingRole />
             </motion.p>
 
             <motion.p {...rise(3)} className="mt-4 md:mt-5 text-sm sm:text-base lg:text-[17px] text-gray-400 leading-relaxed max-w-md lg:max-w-xl">
@@ -159,7 +196,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 40, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden md:flex justify-center lg:justify-end"
+            className="hidden md:flex justify-center"
             style={{ perspective: 1200 }}
           >
             <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
@@ -167,13 +204,14 @@ const Hero = () => {
                 style={{ rotateX, rotateY, x: shiftX, y: shiftY, transformStyle: 'preserve-3d' }}
                 whileHover={{ scale: 1.03 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                className="relative group aspect-[4/5] w-[260px] lg:w-[320px] xl:w-[350px] [@media(min-width:1024px)_and_(max-height:720px)]:w-[290px]"
+                className="relative group aspect-[4/5] w-[290px] lg:w-[380px] xl:w-[420px] [@media(min-width:1024px)_and_(max-height:720px)]:w-[340px] [@media(min-width:1024px)_and_(max-height:620px)]:w-[300px]"
               >
                 {/* Ambient glow */}
                 <div className="absolute -inset-8 bg-gradient-to-tr from-royal/45 via-blue-600/20 to-cyan-400/25 rounded-[4rem] blur-[50px] opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 -z-10" />
 
-                {/* Metallic frame */}
-                <div className="w-full h-full rounded-[2.5rem] p-[4px] bg-gradient-to-br from-white/50 via-white/10 to-royal/40 shadow-[0_25px_60px_rgba(0,0,0,0.7)]">
+                {/* Metallic frame with a light that runs around its edge */}
+                <div className="relative w-full h-full rounded-[2.5rem] p-[4px] overflow-hidden bg-gradient-to-br from-white/50 via-white/10 to-royal/40 shadow-[0_25px_60px_rgba(0,0,0,0.7)]">
+                  <div className="hero-orbit absolute left-1/2 top-1/2 w-[200%] aspect-square -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_0deg,transparent_250deg,rgba(96,165,250,0.9)_310deg,#fff_340deg,transparent_360deg)]" aria-hidden />
                   <div className="relative w-full h-full rounded-[2.2rem] overflow-hidden bg-[#0d1530]">
                     <picture>
                       <source srcSet="/saad-ahmad.webp" type="image/webp" />
@@ -195,10 +233,6 @@ const Hero = () => {
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_45%,rgba(10,17,40,0.75)_100%)] pointer-events-none" />
                   </div>
                 </div>
-
-                {/* Corner brackets */}
-                <span className="absolute -top-3 -left-3 w-10 h-10 border-t-2 border-l-2 border-royal/70 rounded-tl-2xl" aria-hidden />
-                <span className="absolute -bottom-3 -right-3 w-10 h-10 border-b-2 border-r-2 border-royal/70 rounded-br-2xl" aria-hidden />
 
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}

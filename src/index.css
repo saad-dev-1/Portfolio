@@ -145,6 +145,11 @@ img {
   html { scroll-behavior: auto; }
 }
 
+/* A light runs around the portrait frame. */
+@keyframes hero-orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.hero-orbit { animation: hero-orbit 7s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-orbit { animation: none; } }
+
 /* The glass shine sweeps across the portrait once, shortly after load. */
 @keyframes hero-shine { from { left: -100%; } to { left: 200%; } }
 .hero-shine { animation: hero-shine 1.4s 1.2s ease-in-out backwards; }
