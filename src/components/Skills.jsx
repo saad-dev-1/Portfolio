@@ -24,7 +24,7 @@ const Skills = () => {
   ];
 
   const experience = [
-    { year: '2026', title: 'Shipped five products', description: 'Verbena (AI content SaaS), NEXUS (e-commerce), Klient (client portal), Orvello AI (voice agent) and Aangan (Shopify). Each one is live or open source on GitHub.' },
+    { year: '2026', title: 'Shipped five products', description: 'Verbena (AI content SaaS), Nexus (e-commerce), Klient (client portal), Orvello AI (voice agent) and Aangan (Shopify). Each one is live or open source on GitHub.' },
     { year: '2024 – Present', title: 'Full-Stack Developer (Freelance)', description: 'Building SaaS apps, online stores and AI tools with React, Next.js, Laravel and Python, and deploying them on Vercel with PostgreSQL.' },
     { year: '2024 – 2028', title: 'BS Computer Science', description: 'University of Sargodha. Currently in the 6th semester, CGPA 3.4.' },
     { year: '2023', title: 'FSc Pre-Medical', description: 'DPS & IC, Jauharabad. Passed with 92% marks, then switched to computer science.' },

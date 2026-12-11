@@ -13,7 +13,7 @@ const socials = [
 
 const stats = [
   { value: `${projects.length}`, label: 'Products shipped' },
-  { value: `${projects.filter((p) => p.liveLink).length}`, label: 'Live demos' },
+  { value: '24h', label: 'Reply time' },
   { value: '100%', label: 'Code on GitHub' },
 ];
 

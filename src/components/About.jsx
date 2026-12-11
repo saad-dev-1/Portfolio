@@ -34,7 +34,7 @@ const About = () => {
             className="lg:col-span-2 bg-white rounded-[1.5rem] md:rounded-[2rem] p-6 sm:p-8 md:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 flex flex-col items-start text-left relative overflow-hidden group hover:shadow-[0_15px_40px_rgba(37,99,235,0.06)] hover:border-royal/20 transition-all duration-500"
           >
             
-            <div className="relative z-10 w-full">
+            <div className="relative z-10 w-full mb-6">
               {/* Who: photo, name, place */}
               <div className="flex items-center gap-4 mb-5 md:mb-6">
                 <img src="/saad-ahmad-square.webp" alt="Saad Ahmad" width="64" height="64" loading="lazy" className="w-14 h-14 md:w-16 md:h-16 rounded-2xl object-cover ring-4 ring-royal/10" />
@@ -64,21 +64,20 @@ const About = () => {
                 </p>
               </div>
             </div>
-            
-            {/* Divider and CTA Button (Aligned Left) */}
-            <div className="mt-6 md:mt-8 pt-5 md:pt-6 border-t border-gray-100 w-full flex justify-start relative z-10">
-              <a 
-                href="https://wa.me/923424960779" 
-                target="_blank" 
-                rel="noreferrer" 
-                className="inline-flex items-center space-x-2 md:space-x-3 px-5 md:px-6 py-2.5 md:py-3 bg-royal text-white rounded-full text-xs md:text-sm font-semibold hover:bg-blue-600 transition-all duration-300 shadow-[0_0_15px_rgba(37,99,235,0.3)] hover:shadow-[0_0_25px_rgba(37,99,235,0.5)]"
-              >
-                <span>Let's Talk on WhatsApp</span>
-                <div className="w-6 h-6 md:w-7 md:h-7 rounded-full bg-white/20 flex items-center justify-center">
-                  <ArrowRight size={14} weight="bold" />
+
+            {/* Quick facts a client asks before writing */}
+            <dl className="mt-auto pt-5 md:pt-6 border-t border-gray-100 w-full grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 relative z-10">
+              {[
+                ['Timezone', 'PKT (UTC+5)'],
+                ['Languages', 'English, Urdu'],
+                ['Works', 'Remote · Freelance'],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-[10px] font-bold tracking-widest uppercase text-gray-400">{k}</dt>
+                  <dd className="mt-1 text-sm font-semibold text-[#0A1128]">{v}</dd>
                 </div>
-              </a>
-            </div>
+              ))}
+            </dl>
           </motion.div>
 
                               {/* Box 2: What I build */}
@@ -125,19 +124,19 @@ const About = () => {
               <h3 className="text-2xl md:text-3xl font-serif font-bold text-[#0A1128]">2+</h3>
             </div>
             <div>
-              <p className="text-sm text-[#0A1128] font-bold mb-1">Years of Experience</p>
-              <p className="text-xs text-gray-500 leading-relaxed">Building web applications and continuously learning modern tech stacks.</p>
+              <p className="text-sm text-[#0A1128] font-bold mb-1">Years building</p>
+              <p className="text-xs text-gray-500 leading-relaxed">Learning by shipping full-stack apps since 2024, from first screen to deploy.</p>
             </div>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.4 }} className="bg-white rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 flex flex-col justify-start shadow-sm border border-gray-100">
             <div className="flex items-center space-x-3 md:space-x-4 mb-4 md:mb-6">
               <div className="w-10 h-10 md:w-12 md:h-12 bg-blue-50 rounded-xl md:rounded-2xl flex items-center justify-center text-royal"><FolderOpen size={20} className="md:w-6 md:h-6" weight="duotone" /></div>
-              <h3 className="text-2xl md:text-3xl font-serif font-bold text-[#0A1128]">10+</h3>
+              <h3 className="text-2xl md:text-3xl font-serif font-bold text-[#0A1128]">5</h3>
             </div>
             <div>
-              <p className="text-sm text-[#0A1128] font-bold mb-1">Projects Completed</p>
-              <p className="text-xs text-gray-500 leading-relaxed">Successfully delivered e-commerce platforms, dashboards, and interactive sites.</p>
+              <p className="text-sm text-[#0A1128] font-bold mb-1">Products shipped</p>
+              <p className="text-xs text-gray-500 leading-relaxed">A SaaS, two stores, a client portal and an AI voice agent. Each one has a live demo.</p>
             </div>
           </motion.div>
 
@@ -150,7 +149,7 @@ const About = () => {
                   <span className="text-gray-300 text-[10px] md:text-xs font-medium tracking-widest uppercase">Available for</span>
                 </div>
                 <h3 className="text-xl md:text-2xl font-serif font-bold text-white mb-2">Freelance</h3>
-                <p className="text-gray-400 text-xs leading-relaxed mb-5 md:mb-6">Let's build something amazing together. I'm currently accepting new projects.</p>
+                <p className="text-gray-400 text-xs leading-relaxed mb-5 md:mb-6">Open to freelance projects and remote roles. Tell me what you need and I'll reply within a day.</p>
               </div>
               <a href="#contact" className="inline-flex items-center space-x-2 px-4 py-2 md:px-5 md:py-2.5 bg-royal hover:bg-blue-600 rounded-lg md:rounded-xl text-white text-xs font-semibold transition-all w-max">
                 <span>Start a Project</span>
