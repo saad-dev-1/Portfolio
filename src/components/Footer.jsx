@@ -1,5 +1,5 @@
 import { FaGithub, FaInstagram, FaFacebookF, FaEnvelope, FaWhatsapp } from 'react-icons/fa6';
-import { DownloadSimple, ArrowUpRight } from '@phosphor-icons/react';
+import { ArrowUpRight } from '@phosphor-icons/react';
 import { projects } from '../data/projects';
 
 const socials = [
@@ -25,13 +25,6 @@ const Footer = () => {
           <p className="text-gray-400 text-sm mt-4 leading-relaxed max-w-xs">
             Full-stack developer building SaaS apps, online stores and AI tools with React, Next.js, Laravel and Python.
           </p>
-          <a
-            href="/Saad_Ahmad_CV.pdf"
-            download
-            className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-gray-200 hover:border-royal hover:text-white transition-colors"
-          >
-            Download CV <DownloadSimple weight="bold" />
-          </a>
         </div>
 
         {/* Pages */}
@@ -69,13 +62,6 @@ const Footer = () => {
               </a>
             ))}
           </div>
-          <p className="mt-5 flex items-center gap-2 text-sm text-gray-400">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-            </span>
-            Available for new projects
-          </p>
         </div>
       </div>
 

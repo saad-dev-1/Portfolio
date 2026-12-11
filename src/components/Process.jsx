@@ -46,7 +46,6 @@ const Process = () => (
             From idea to <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-royal to-blue-300">live product</span>
           </h2>
         </div>
-        <p className="text-gray-400 max-w-sm md:text-right">Four simple steps. You always know what is happening and what comes next.</p>
       </div>
 
       <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
@@ -66,9 +65,6 @@ const Process = () => (
               <div className="relative w-[52px] h-[52px] rounded-2xl bg-[#0d1530] border border-royal/30 flex items-center justify-center text-blue-300 shadow-[0_0_30px_rgba(37,99,235,0.25)] group-hover:bg-royal group-hover:text-white transition-colors duration-300">
                 {step.icon}
               </div>
-              <span className="font-serif text-5xl font-bold text-white/[0.07] group-hover:text-royal/30 transition-colors duration-300 leading-none">
-                {String(i + 1).padStart(2, '0')}
-              </span>
             </div>
             <h3 className="text-xl font-serif font-bold text-white mb-2">{step.title}</h3>
             <p className="text-gray-400 text-sm leading-relaxed">{step.desc}</p>
