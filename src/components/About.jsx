@@ -44,23 +44,22 @@ const About = () => {
                 </div>
               </div>
 
-              {/* Tags / Chips */}
-              <div className="flex flex-wrap gap-2 mb-4 md:mb-6">
-                <span className="flex items-center px-3 py-1 md:px-3.5 md:py-1.5 bg-royal/5 text-royal text-[10px] md:text-[11px] font-bold rounded-full border border-royal/10 tracking-widest uppercase">
-                  Full-Stack Developer
-                </span>
-                <span className="flex items-center px-3 py-1 md:px-3.5 md:py-1.5 bg-gray-50 text-gray-600 text-[10px] md:text-[11px] font-bold rounded-full border border-gray-200 tracking-widest uppercase">
-                  BSCS · 6th semester
-                </span>
-                <span className="flex items-center px-3 py-1 md:px-3.5 md:py-1.5 bg-emerald-50 text-emerald-700 text-[10px] md:text-[11px] font-bold rounded-full border border-emerald-200 tracking-widest uppercase">
-                  Open to work
-                </span>
-              </div>
+              {/* Role line */}
+              <p className="text-[13px] md:text-sm text-gray-500 mb-5 md:mb-6">
+                Full-stack developer
+                <span className="mx-2.5 text-gray-300" aria-hidden>|</span>
+                BSCS, 6th semester
+                <span className="mx-2.5 text-gray-300" aria-hidden>|</span>
+                Open to work
+              </p>
 
-              {/* Bio Text: Left aligned, perfect line-height for both mobile & desktop */}
-              <div className="font-sans text-[13px] sm:text-[14px] md:text-[15px] text-gray-600 leading-[1.8] md:leading-[1.85] max-w-2xl text-left">
+              {/* Bio */}
+              <div className="space-y-3 text-[14px] md:text-[15px] text-gray-600 leading-[1.8]">
                 <p>
-                  I'm in my 6th semester of Computer Science at the <strong className="font-semibold text-gray-900">University of Sargodha</strong>, but most of what I know comes from building real things, breaking them, and building them again. I work across the whole stack with <strong className="font-semibold text-gray-900">React</strong>, <strong className="font-semibold text-gray-900">Next.js</strong> and <strong className="font-semibold text-gray-900">Laravel</strong>, so the screens look clean and the backend holds up. This year I shipped an AI content studio, an AI agent that calls customers to confirm orders, a full online store and a client portal, all live on the web.
+                  I'm in my 6th semester of Computer Science at the University of Sargodha, but most of what I know comes from building real things, breaking them and building them again.
+                </p>
+                <p>
+                  I work across the whole stack with React, Next.js and Laravel, so the screens look clean and the backend holds up. This year I shipped an AI content studio, an AI agent that calls customers to confirm orders, an online store and a client portal, all live on the web.
                 </p>
               </div>
             </div>
