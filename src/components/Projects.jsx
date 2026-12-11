@@ -195,7 +195,7 @@ const Projects = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-14 md:mb-20"
+          className="mb-14 md:mb-20"
         >
           <div>
             <div className="flex items-center gap-3 text-royal text-xs tracking-[0.22em] font-bold uppercase">
@@ -204,18 +204,6 @@ const Projects = () => {
             <h2 className="font-serif font-bold text-white text-4xl md:text-5xl lg:text-[56px] leading-[1.1] mt-3">
               Products I've built <span className="text-slate-500">and shipped</span>
             </h2>
-          </div>
-          <div className="md:text-right">
-            <p className="text-gray-400 text-sm md:text-[15px]">Five products, all live. Open one and click around.</p>
-            <a
-              href="https://github.com/saad-dev-1"
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-1.5 mt-2 text-sm text-slate-300 hover:text-white transition-colors"
-            >
-              <GithubLogo size={16} weight="fill" /> All code on GitHub
-              <ArrowUpRight size={12} weight="bold" className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
           </div>
         </motion.div>
 
