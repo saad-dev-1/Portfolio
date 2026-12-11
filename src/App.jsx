@@ -5,6 +5,8 @@ import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Process from './components/Process'; 
 import Contact from './components/Contact';
+import TechMarquee from './components/TechMarquee';
+import CallToAction from './components/CallToAction';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
 import WhatsAppButton from './components/WhatsAppButton'; 
@@ -16,10 +18,12 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <TechMarquee />
         <About />
         <Projects />
         <Skills />
-        <Process /> 
+        <Process />
+        <CallToAction />
         <Contact />
       </main>
       <Footer />

@@ -1,12 +1,14 @@
 import { motion } from 'framer-motion';
-import { SiReact, SiJavascript, SiTailwindcss, SiTypescript, SiInertia, SiLaravel, SiPhp, SiMysql, SiShopify, SiGit, SiVercel } from 'react-icons/si';
-import { FaDatabase, FaServer } from 'react-icons/fa6';
+import { SiReact, SiJavascript, SiTailwindcss, SiTypescript, SiInertia, SiLaravel, SiPhp, SiMysql, SiShopify, SiGit, SiVercel, SiNextdotjs, SiPostgresql, SiPython, SiGooglegemini } from 'react-icons/si';
+import { FaDatabase, FaRobot } from 'react-icons/fa6';
 
 const Skills = () => {
   const skills = [
     { name: 'React', icon: <SiReact />, color: '#61DAFB' },
     { name: 'Laravel', icon: <SiLaravel />, color: '#FF2D20' },
+    { name: 'Next.js', icon: <SiNextdotjs />, color: '#000000' },
     { name: 'PHP', icon: <SiPhp />, color: '#777BB4' },
+    { name: 'PostgreSQL', icon: <SiPostgresql />, color: '#4169E1' },
     { name: 'MySQL', icon: <SiMysql />, color: '#4479A1' },
     { name: 'Tailwind CSS', icon: <SiTailwindcss />, color: '#06B6D4' },
     { name: 'TypeScript', icon: <SiTypescript />, color: '#3178C6' },
@@ -16,7 +18,9 @@ const Skills = () => {
     { name: 'REST APIs', icon: <FaDatabase />, color: '#FF6C37' },
     { name: 'Git', icon: <SiGit />, color: '#F05032' },
     { name: 'Vercel', icon: <SiVercel />, color: '#000000' },
-    { name: 'Railway', icon: <FaServer />, color: '#4B5563' },
+    { name: 'Python', icon: <SiPython />, color: '#3776AB' },
+    { name: 'Gemini AI', icon: <SiGooglegemini />, color: '#8E75B2' },
+    { name: 'AI Agents', icon: <FaRobot />, color: '#10B981' },
   ];
 
   const experience = [

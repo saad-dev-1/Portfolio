@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedinIn, FaInstagram, FaFacebookF, FaEnvelope } from 'react-icons/fa6';
+import { FaGithub, FaInstagram, FaFacebookF, FaEnvelope } from 'react-icons/fa6';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -27,7 +27,7 @@ const Footer = () => {
         <div className="md:ml-auto">
           <h4 className="text-white font-semibold mb-3 md:mb-5 text-xs md:text-sm uppercase tracking-wider">Let's Connect</h4>
           <div className="flex flex-wrap gap-2.5 md:gap-3">
-            {[{ icon: <FaGithub size={18} />, href: "https://github.com/saad-dev-1", color: "hover:text-white" }, { icon: <FaLinkedinIn size={16} />, href: "YOUR_LINKEDIN_URL", color: "hover:text-[#0A66C2]" }, { icon: <FaInstagram size={16} />, href: "https://www.instagram.com/saadahm__x", color: "hover:text-[#E1306C]" }, { icon: <FaFacebookF size={16} />, href: "https://www.facebook.com/share/1EHYdxkVJC/", color: "hover:text-[#1877F2]" }, { icon: <FaEnvelope size={16} />, href: "mailto:sa1717595@gmail.com", color: "hover:text-royal" }].map((social, i) => (
+            {[{ icon: <FaGithub size={18} />, href: "https://github.com/saad-dev-1", color: "hover:text-white" }, { icon: <FaInstagram size={16} />, href: "https://www.instagram.com/saadahm__x", color: "hover:text-[#E1306C]" }, { icon: <FaFacebookF size={16} />, href: "https://www.facebook.com/share/1EHYdxkVJC/", color: "hover:text-[#1877F2]" }, { icon: <FaEnvelope size={16} />, href: "mailto:sa1717595@gmail.com", color: "hover:text-royal" }].map((social, i) => (
               <a key={i} href={social.href} target="_blank" rel="noreferrer" className={`w-9 h-9 md:w-11 md:h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 ${social.color} hover:border-current hover:bg-white/10 transition-all duration-300 hover:-translate-y-1`}>
                 {social.icon}
               </a>

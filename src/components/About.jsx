@@ -69,22 +69,32 @@ const About = () => {
             </div>
           </motion.div>
 
-                              {/* Box 2: Image */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }} 
-            whileInView={{ opacity: 1, y: 0 }} 
-            viewport={{ once: true }} 
-            transition={{ duration: 0.6, delay: 0.2 }} 
-            className="lg:col-span-1 rounded-[1.5rem] md:rounded-[2rem] overflow-hidden relative min-h-[300px] lg:min-h-full shadow-lg border border-gray-100 group"
+                              {/* Box 2: What I build */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="lg:col-span-1 rounded-[1.5rem] md:rounded-[2rem] overflow-hidden relative p-6 sm:p-8 bg-gradient-to-br from-[#0A1128] via-[#0f1d4a] to-royal text-white shadow-lg"
           >
-            {/* Image ko background ke tor par lagaya hai taake yeh poore box ko 100% fill kare */}
-            <div 
-              className="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-              style={{ backgroundImage: "url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1000&auto=format&fit=crop')" }}
-            ></div>
-            
-            {/* Dark gradient overlay for depth */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A1128]/70 via-[#0A1128]/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500 pointer-events-none"></div>
+            <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+            <span className="relative text-[10px] md:text-xs font-bold tracking-widest uppercase text-blue-200">What I can build for you</span>
+            <ul className="relative mt-5 space-y-4">
+              {[
+                ['SaaS apps & dashboards', 'Client portals, admin panels, subscriptions'],
+                ['Online stores', 'Custom React + Laravel, or Shopify'],
+                ['AI features', 'Content drafting, chat and voice agents'],
+                ['APIs & integrations', 'Payments, WhatsApp, email, PDFs'],
+              ].map(([title, desc]) => (
+                <li key={title} className="flex gap-3">
+                  <CheckCircle size={20} weight="fill" className="text-blue-300 shrink-0 mt-0.5" />
+                  <span>
+                    <span className="block text-sm font-semibold">{title}</span>
+                    <span className="block text-xs text-blue-100/70 mt-0.5">{desc}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </motion.div>
 
           {/* Box 3 & 4: Stats (Smaller paddings on mobile) */}

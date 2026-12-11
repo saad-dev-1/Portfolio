@@ -1,152 +1,253 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X, ArrowRight, CheckCircle } from '@phosphor-icons/react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, GithubLogo, CheckCircle, Info, PhoneCall, Waveform } from '@phosphor-icons/react';
 import { projects } from '../data/projects';
-import { SiReact, SiLaravel, SiTailwindcss, SiMysql, SiInertia, SiTypescript, SiShopify, SiJavascript, SiPhp } from 'react-icons/si';
-import { FaDatabase, FaFilePdf, FaCode, FaRobot, FaCss3Alt } from 'react-icons/fa6';
+import {
+  SiReact, SiLaravel, SiTailwindcss, SiMysql, SiInertia, SiTypescript, SiShopify, SiJavascript,
+  SiPostgresql, SiNextdotjs, SiPython, SiFastapi, SiCss,
+} from 'react-icons/si';
+import { FaCode, FaRobot, FaDatabase, FaCreditCard, FaDiagramProject } from 'react-icons/fa6';
 
-const getTechIcon = (tech) => {
-  switch (tech) {
-    case 'React': return <SiReact className="text-[#61DAFB]" />;
-    case 'Laravel': return <SiLaravel className="text-[#FF2D20]" />;
-    case 'PHP': return <SiPhp className="text-[#777BB4]" />;
-    case 'MySQL': return <SiMysql className="text-[#4479A1]" />;
-    case 'Tailwind CSS': return <SiTailwindcss className="text-[#06B6D4]" />;
-    case 'Sanctum': return <SiLaravel className="text-[#FF2D20]" />;
-    case 'Inertia.js': return <SiInertia className="text-[#9553E9]" />;
-    case 'TypeScript': return <SiTypescript className="text-[#3178C6]" />;
-    case 'Gemini AI': return <FaRobot className="text-[#4285F4]" />;
-    case 'Shopify': return <SiShopify className="text-[#7AB55C]" />;
-    case 'Liquid': return <SiShopify className="text-[#7AB55C]" />;
-    case 'Vanilla JS': return <SiJavascript className="text-[#F7DF1E]" />;
-    case 'Custom CSS': return <FaCss3Alt className="text-[#1572B6]" />;
-    case 'REST API': return <FaDatabase className="text-[#FF6C37]" />;
-    case 'DomPDF': return <FaFilePdf className="text-[#FF0000]" />;
-    default: return <FaCode className="text-gray-400" />;
-  }
+const techIcons = {
+  React: <SiReact className="text-[#61DAFB]" />,
+  Laravel: <SiLaravel className="text-[#FF2D20]" />,
+  'Tailwind CSS': <SiTailwindcss className="text-[#38BDF8]" />,
+  MySQL: <SiMysql className="text-[#4479A1]" />,
+  PostgreSQL: <SiPostgresql className="text-[#4169E1]" />,
+  'Inertia.js': <SiInertia className="text-[#9553E9]" />,
+  TypeScript: <SiTypescript className="text-[#3178C6]" />,
+  'Gemini AI': <FaRobot className="text-[#8AB4F8]" />,
+  Shopify: <SiShopify className="text-[#7AB55C]" />,
+  Liquid: <SiShopify className="text-[#7AB55C]" />,
+  JavaScript: <SiJavascript className="text-[#F7DF1E]" />,
+  CSS: <SiCss className="text-[#2965F1]" />,
+  'REST API': <FaDatabase className="text-[#FF6C37]" />,
+  Safepay: <FaCreditCard className="text-[#22C55E]" />,
+  'Next.js': <SiNextdotjs className="text-white" />,
+  Python: <SiPython className="text-[#FFD43B]" />,
+  FastAPI: <SiFastapi className="text-[#05998B]" />,
+  LangGraph: <FaDiagramProject className="text-[#A78BFA]" />,
 };
 
-const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState(null);
+const domain = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
+/** A desktop screenshot in a browser frame, with the phone view over its corner. */
+function Screens({ project }) {
   return (
-    <section id="projects" className="py-16 md:py-24 bg-navy relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-5 md:px-12 relative z-10">
-        
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-16 gap-4 md:gap-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <div className="flex items-center space-x-3 md:space-x-4 mb-3 md:mb-4">
-              <div className="h-[1px] w-8 md:w-12 bg-royal"></div>
-              <span className="text-royal font-sans text-xs md:text-sm tracking-widest uppercase font-semibold">Featured Work</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-white">Selected Projects</h2>
-          </motion.div>
-          
-          <motion.a href="https://github.com/saad-dev-1" target="_blank" rel="noreferrer" className="flex items-center space-x-2 text-gray-300 hover:text-royal transition-colors font-medium text-sm md:text-base group">
-            <span>View All Projects</span>
-            <ArrowUpRight weight="bold" className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-          </motion.a>
+    <div className="relative pb-8 sm:pb-10 sm:pr-10">
+      <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-[#0d1530] shadow-2xl shadow-black/50">
+        <div className="flex items-center gap-2 px-3 sm:px-4 h-8 sm:h-10 bg-[#111a38] border-b border-white/5">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
+          {project.liveLink && (
+            <span className="ml-3 flex-1 max-w-xs truncate text-[10px] sm:text-xs text-gray-400 bg-white/5 rounded-md px-3 py-1">
+              {domain(project.liveLink)}
+            </span>
+          )}
         </div>
+        <img
+          src={project.images.desktop}
+          alt={`${project.title} on a laptop screen`}
+          width="1600"
+          height="1000"
+          loading="lazy"
+          className="w-full aspect-[16/10] object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+        />
+      </div>
+      <div className="absolute right-0 bottom-0 w-[24%] min-w-[92px] rounded-[1.1rem] sm:rounded-[1.6rem] border-[5px] sm:border-[7px] border-[#05091a] bg-[#05091a] shadow-2xl shadow-black/60 overflow-hidden">
+        <img
+          src={project.images.mobile}
+          alt={`${project.title} on a phone`}
+          width="600"
+          height="1298"
+          loading="lazy"
+          className="w-full aspect-[9/19.5] object-cover object-top rounded-[0.8rem] sm:rounded-[1.1rem]"
+        />
+      </div>
+    </div>
+  );
+}
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 xl:gap-10">
-          {projects.map((project, index) => (
-            <motion.div key={project.id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.1 }} onClick={() => setSelectedProject(project)} className="group relative bg-[#0d1530] rounded-[1.5rem] md:rounded-3xl overflow-hidden border border-gray-800 hover:border-royal/50 transition-all duration-500 cursor-pointer">
-              
-              <div className="relative h-56 sm:h-64 md:h-72 overflow-hidden">
-                <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0d1530] via-transparent to-transparent"></div>
-                <div className="absolute top-4 right-4 w-10 h-10 md:w-12 md:h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-hover:rotate-45 transition-all duration-500">
-                  <ArrowUpRight size={20} weight="bold" />
-                </div>
-              </div>
-
-              <div className="p-6 md:p-8">
-                <span className="text-[10px] md:text-xs text-royal font-semibold uppercase tracking-wider">{project.category}</span>
-                <h3 className="text-xl md:text-2xl font-serif font-bold text-white mt-1 md:mt-2 mb-2 md:mb-3">{project.title}</h3>
-                <p className="text-gray-400 text-xs md:text-sm leading-relaxed mb-4 md:mb-6 line-clamp-2">{project.shortDescription}</p>
-                
-                <div className="flex flex-wrap gap-2">
-                  {project.techStack.map((tech) => (
-                    <span key={tech} className="flex items-center space-x-1.5 px-2.5 py-1 md:px-3 md:py-1.5 text-[10px] md:text-xs font-medium bg-white/5 text-gray-300 rounded-full border border-white/10 hover:border-royal/50 transition-colors">
-                      {getTechIcon(tech)}
-                      <span>{tech}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+/** Orvello has no public demo, so it shows what a confirmation call looks like. */
+function CallVisual() {
+  const lines = [
+    { who: 'agent', text: 'Assalam o alaikum! Main Orvello store se bol rahi hoon. Aap ka order #1042, 2 items, Rs 4,850, kal deliver hoga. Kya main confirm kar doon?' },
+    { who: 'customer', text: 'Haan ji, confirm kar dein. Bas address mein flat number 12 likh dein.' },
+    { who: 'agent', text: 'Zaroor. Flat 12 add kar diya hai, aur order confirm ho gaya. Shukriya!' },
+  ];
+  return (
+    <div className="relative rounded-2xl border border-white/10 bg-gradient-to-br from-[#0f1a3a] to-[#0a1128] shadow-2xl shadow-black/50 overflow-hidden">
+      <div className="flex items-center justify-between px-5 py-4 border-b border-white/5">
+        <div className="flex items-center gap-3">
+          <span className="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+            <PhoneCall size={20} weight="duotone" />
+          </span>
+          <div>
+            <div className="text-sm font-semibold text-white">AI confirmation call</div>
+            <div className="text-xs text-gray-400">Order #1042 · Cash on Delivery</div>
+          </div>
+        </div>
+        <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-400/10 rounded-full px-3 py-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live
+        </span>
+      </div>
+      <div className="p-5 space-y-3">
+        {lines.map((line, i) => (
+          <div key={i} className={`flex ${line.who === 'customer' ? 'justify-end' : 'justify-start'}`}>
+            <p
+              className={`max-w-[85%] text-[13px] leading-relaxed rounded-2xl px-4 py-2.5 ${
+                line.who === 'customer' ? 'bg-royal text-white rounded-br-md' : 'bg-white/[0.06] text-gray-200 rounded-bl-md'
+              }`}
+            >
+              {line.text}
+            </p>
+          </div>
+        ))}
+        <div className="flex items-center gap-2 pt-1 text-gray-500">
+          <Waveform size={20} className="text-emerald-400" />
+          <div className="flex items-end gap-[3px] h-5">
+            {[6, 12, 18, 9, 15, 20, 11, 7, 16, 10, 5, 13, 19, 8, 14].map((h, i) => (
+              <span key={i} className="w-[3px] rounded-full bg-emerald-400/60" style={{ height: h }} />
+            ))}
+          </div>
         </div>
       </div>
-
-      {/* Modal */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-navy/80 backdrop-blur-lg" onClick={() => setSelectedProject(null)}>
-            <motion.div initial={{ opacity: 0, scale: 0.95, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95, y: 20 }} onClick={(e) => e.stopPropagation()} className="bg-[#0d1530] w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[1.5rem] md:rounded-3xl border border-gray-700 shadow-2xl relative">
-              
-              <button onClick={() => setSelectedProject(null)} className="absolute top-3 right-3 md:top-4 md:right-4 z-10 w-8 h-8 md:w-10 md:h-10 bg-black/50 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-royal transition-colors">
-                <X size={16} weight="bold" className="md:w-5 md:h-5" />
-              </button>
-
-              <div className="relative h-56 md:h-80 w-full overflow-hidden">
-                <img src={selectedProject.image} alt={selectedProject.title} className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0d1530] to-transparent"></div>
-                <div className="absolute bottom-4 left-4 md:bottom-6 md:left-8">
-                  <span className="text-[10px] md:text-xs text-royal font-semibold uppercase tracking-wider">{selectedProject.category}</span>
-                  <h3 className="text-2xl md:text-4xl font-serif font-bold text-white mt-1">{selectedProject.title}</h3>
-                </div>
-              </div>
-
-              <div className="p-5 md:p-10 space-y-6 md:space-y-8">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {['problem', 'solution', 'result'].map((key) => (
-                    <div key={key} className="space-y-2">
-                      <h4 className={`${key === 'result' ? 'text-green-400' : 'text-royal'} font-semibold text-xs md:text-sm uppercase tracking-wider flex items-center space-x-2`}>
-                        <span className={`w-4 md:w-6 h-[1px] ${key === 'result' ? 'bg-green-400' : 'bg-royal'}`}></span>
-                        <span>The {key}</span>
-                      </h4>
-                      <p className="text-gray-400 text-xs md:text-sm leading-relaxed">{selectedProject[key]}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div>
-                  <h4 className="text-white font-semibold text-sm md:text-base mb-3 md:mb-4 flex items-center space-x-2">
-                    <CheckCircle size={18} weight="fill" className="text-royal" />
-                    <span>Technologies Used</span>
-                  </h4>
-                  <div className="flex flex-wrap gap-2 md:gap-3">
-                    {selectedProject.techStack.map((tech) => (
-                      <span key={tech} className="flex items-center space-x-1.5 md:space-x-2 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium bg-royal/10 text-white rounded-full border border-royal/20">
-                        <span className="text-sm md:text-lg">{getTechIcon(tech)}</span>
-                        <span>{tech}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-3 md:gap-4 pt-4 border-t border-gray-800">
-                  {selectedProject.liveLink !== "#" && (
-                    <a href={selectedProject.liveLink} target="_blank" rel="noreferrer" className="flex items-center space-x-2 px-5 py-2.5 md:px-6 md:py-3 bg-royal text-white rounded-full text-sm md:text-base font-medium hover:bg-blue-600 transition-colors">
-                      <span>View Live Site</span>
-                      <ArrowUpRight weight="bold" />
-                    </a>
-                  )}
-                  <a href={selectedProject.githubLink} target="_blank" rel="noreferrer" className="flex items-center space-x-2 px-5 py-2.5 md:px-6 md:py-3 border border-gray-600 text-gray-300 rounded-full text-sm md:text-base font-medium hover:border-royal hover:text-royal transition-colors">
-                    <span>View Code</span>
-                    <ArrowRight weight="bold" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
+      <div className="grid grid-cols-3 border-t border-white/5 text-center">
+        {[['Speech to text', 'Whisper'], ['Understanding', 'LLM + LangGraph'], ['Voice', 'ElevenLabs']].map(([k, v]) => (
+          <div key={k} className="py-3 px-2 border-r last:border-r-0 border-white/5">
+            <div className="text-[10px] uppercase tracking-wider text-gray-500">{k}</div>
+            <div className="text-xs sm:text-sm text-white mt-0.5">{v}</div>
+          </div>
+        ))}
+      </div>
+      <div className="absolute -bottom-px left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" />
+    </div>
   );
-};
+}
+
+function ProjectRow({ project, index }) {
+  const flip = index % 2 === 1;
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.7, ease: 'easeOut' }}
+      className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center"
+    >
+      <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
+        {project.images ? <Screens project={project} /> : <CallVisual />}
+      </div>
+
+      <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
+        <div className="flex items-center gap-3 mb-4">
+          <span className="font-serif text-2xl text-royal/80">0{index + 1}</span>
+          <span className="h-px w-8 bg-white/15" />
+          <span className="text-xs uppercase tracking-[0.18em] text-royal font-semibold">{project.category}</span>
+        </div>
+
+        <h3 className="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">{project.title}</h3>
+        <p className="text-lg text-gray-300 leading-relaxed mb-6">{project.tagline}</p>
+
+        <div className="space-y-4 mb-6 text-sm leading-relaxed">
+          <p className="text-gray-400">
+            <span className="text-white font-semibold">The problem. </span>
+            {project.problem}
+          </p>
+          <p className="text-gray-400">
+            <span className="text-white font-semibold">What I built. </span>
+            {project.solution}
+          </p>
+        </div>
+
+        <ul className="space-y-2.5 mb-6">
+          {project.highlights.map((h) => (
+            <li key={h} className="flex items-start gap-2.5 text-sm text-gray-300">
+              <CheckCircle size={18} weight="fill" className="text-royal shrink-0 mt-0.5" />
+              {h}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex flex-wrap gap-2 mb-7">
+          {project.stack.map((tech) => (
+            <span key={tech} className="inline-flex items-center gap-1.5 text-xs text-gray-300 bg-white/[0.04] border border-white/10 rounded-full px-3 py-1.5">
+              {techIcons[tech] || <FaCode className="text-gray-400" />}
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap gap-3">
+          {project.liveLink && (
+            <a
+              href={project.liveLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 bg-royal hover:bg-blue-500 text-white text-sm font-semibold px-5 py-3 rounded-full transition-colors shadow-lg shadow-royal/25"
+            >
+              Open live demo <ArrowUpRight weight="bold" />
+            </a>
+          )}
+          <a
+            href={project.githubLink}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 border border-white/15 hover:border-white/40 hover:bg-white/5 text-white text-sm font-semibold px-5 py-3 rounded-full transition-colors"
+          >
+            <GithubLogo size={18} weight="fill" /> View code
+          </a>
+        </div>
+
+        {project.demoNote && (
+          <p className="mt-4 flex items-start gap-2 text-xs text-gray-500 leading-relaxed">
+            <Info size={15} className="shrink-0 mt-px" />
+            {project.demoNote}
+          </p>
+        )}
+      </div>
+    </motion.article>
+  );
+}
+
+const Projects = () => (
+  <section id="projects" className="py-20 md:py-28 bg-navy relative overflow-hidden">
+    <div className="absolute top-40 -left-40 w-[500px] h-[500px] bg-royal/10 blur-[140px] rounded-full pointer-events-none" />
+    <div className="absolute bottom-40 -right-40 w-[500px] h-[500px] bg-royal/10 blur-[140px] rounded-full pointer-events-none" />
+
+    <div className="max-w-7xl mx-auto px-5 md:px-12 relative z-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 md:mb-20 gap-6">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <div className="flex items-center space-x-3 md:space-x-4 mb-3 md:mb-4">
+            <div className="h-[1px] w-8 md:w-12 bg-royal" />
+            <span className="text-royal font-sans text-xs md:text-sm tracking-widest uppercase font-semibold">Featured Work</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-white">Products I've built and shipped</h2>
+          <p className="mt-4 text-gray-400 max-w-2xl">
+            Real, working products, each one live or open source. Click through, try the demos, and read the code.
+          </p>
+        </motion.div>
+
+        <a
+          href="https://github.com/saad-dev-1"
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors font-medium text-sm md:text-base group shrink-0"
+        >
+          <GithubLogo size={20} weight="fill" />
+          <span>All code on GitHub</span>
+          <ArrowUpRight weight="bold" className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        </a>
+      </div>
+
+      <div className="space-y-24 md:space-y-32">
+        {projects.map((project, index) => (
+          <ProjectRow key={project.slug} project={project} index={index} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Projects;
