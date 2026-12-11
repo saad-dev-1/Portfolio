@@ -173,7 +173,7 @@ const Hero = () => {
 
             <motion.div
               {...rise(5)}
-              className="mt-8 [@media(min-height:760px)]:mt-10 pt-6 border-t border-white/10 w-full flex flex-col sm:flex-row items-center justify-between gap-4"
+              className="mt-8 [@media(min-height:760px)]:mt-10 pt-6 border-t border-white/10 w-full flex flex-col sm:flex-row items-center sm:justify-start gap-4 sm:gap-6"
             >
               <span className="text-[11px] lg:text-xs uppercase tracking-[0.2em] font-semibold text-gray-500">Find me on</span>
               <div className="flex items-center gap-3.5">
