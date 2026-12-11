@@ -144,3 +144,18 @@ img {
   .animate-gradient, .hero-float, .animate-ping { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* The glass shine sweeps across the portrait once, shortly after load. */
+@keyframes hero-shine { from { left: -100%; } to { left: 200%; } }
+.hero-shine { animation: hero-shine 1.4s 1.2s ease-in-out backwards; }
+@media (prefers-reduced-motion: reduce) { .hero-shine { animation: none; } }
+
+/* Fade-up on scroll (see src/hooks/useReveal.js) */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition-property: opacity, transform;
+  transition-duration: 0.8s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.reveal-in { opacity: 1; transform: none; }

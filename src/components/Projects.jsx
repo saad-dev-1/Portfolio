@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, GithubLogo, CheckCircle, Info, PhoneCall, Waveform } from '@phosphor-icons/react';
+import { ArrowUpRight, GithubLogo, CheckCircle, Info, PhoneCall, Waveform, Warning, Lightning } from '@phosphor-icons/react';
 import { projects } from '../data/projects';
 import {
   SiReact, SiLaravel, SiTailwindcss, SiMysql, SiInertia, SiTypescript, SiShopify, SiJavascript,
@@ -44,6 +44,11 @@ function Screens({ project }) {
               {domain(project.liveLink)}
             </span>
           )}
+          {project.liveLink && (
+            <span className="ml-auto flex items-center gap-1.5 rounded-full bg-green-500/10 border border-green-500/30 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-green-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" /> Live
+            </span>
+          )}
         </div>
         <img
           src={project.images.desktop}
@@ -51,7 +56,7 @@ function Screens({ project }) {
           width="1600"
           height="1000"
           loading="lazy"
-          className="w-full aspect-[16/10] object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+          className="w-full aspect-[16/10] object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
         />
       </div>
       <div className="absolute right-0 bottom-0 w-[24%] min-w-[92px] rounded-[1.1rem] sm:rounded-[1.6rem] border-[5px] sm:border-[7px] border-[#05091a] bg-[#05091a] shadow-2xl shadow-black/60 overflow-hidden">
@@ -127,85 +132,98 @@ function CallVisual() {
 
 function ProjectRow({ project, index }) {
   const flip = index % 2 === 1;
+  const number = String(index + 1).padStart(2, '0');
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.7, ease: 'easeOut' }}
-      className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center"
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className="group relative rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.05] via-white/[0.02] to-transparent p-5 sm:p-8 lg:p-10 overflow-hidden hover:border-royal/40 transition-colors duration-500"
     >
-      <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
-        {project.images ? <Screens project={project} /> : <CallVisual />}
-      </div>
+      {/* Big faded number and a glow that wakes up on hover */}
+      <span className={`absolute -bottom-12 ${flip ? 'left-4' : 'right-4'} font-serif font-bold text-[9rem] sm:text-[12rem] leading-none text-white/[0.03] select-none pointer-events-none`} aria-hidden>
+        {number}
+      </span>
+      <div className={`absolute -bottom-32 ${flip ? '-right-32' : '-left-32'} w-96 h-96 rounded-full bg-royal/0 group-hover:bg-royal/15 blur-[100px] transition-colors duration-700 pointer-events-none`} aria-hidden />
 
-      <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
-        <div className="flex items-center gap-3 mb-4">
-          <span className="font-serif text-2xl text-royal/80">0{index + 1}</span>
-          <span className="h-px w-8 bg-white/15" />
-          <span className="text-xs uppercase tracking-[0.18em] text-royal font-semibold">{project.category}</span>
+      <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
+          {project.images ? <Screens project={project} /> : <CallVisual />}
         </div>
 
-        <h3 className="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">{project.title}</h3>
-        <p className="text-lg text-gray-300 leading-relaxed mb-6">{project.tagline}</p>
+        <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
+          <div className="flex items-center gap-3 mb-3">
+            <span className="font-serif text-xl text-royal">{number}</span>
+            <span className="h-px w-8 bg-royal/40" />
+            <span className="text-[11px] uppercase tracking-[0.2em] text-blue-300 font-semibold">{project.category}</span>
+          </div>
 
-        <div className="space-y-4 mb-6 text-sm leading-relaxed">
-          <p className="text-gray-400">
-            <span className="text-white font-semibold">The problem. </span>
-            {project.problem}
-          </p>
-          <p className="text-gray-400">
-            <span className="text-white font-semibold">What I built. </span>
-            {project.solution}
-          </p>
-        </div>
+          <h3 className="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">{project.title}</h3>
+          <p className="text-base sm:text-lg text-gray-300 leading-relaxed mb-6">{project.tagline}</p>
 
-        <ul className="space-y-2.5 mb-6">
-          {project.highlights.map((h) => (
-            <li key={h} className="flex items-start gap-2.5 text-sm text-gray-300">
-              <CheckCircle size={18} weight="fill" className="text-royal shrink-0 mt-0.5" />
-              {h}
-            </li>
-          ))}
-        </ul>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-3 mb-6">
+            <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
+              <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider font-bold text-rose-300 mb-1.5">
+                <Warning size={14} weight="fill" /> The problem
+              </div>
+              <p className="text-[13px] text-gray-400 leading-relaxed">{project.problem}</p>
+            </div>
+            <div className="rounded-2xl bg-royal/[0.08] border border-royal/25 p-4">
+              <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider font-bold text-blue-300 mb-1.5">
+                <Lightning size={14} weight="fill" /> What I built
+              </div>
+              <p className="text-[13px] text-gray-300 leading-relaxed">{project.solution}</p>
+            </div>
+          </div>
 
-        <div className="flex flex-wrap gap-2 mb-7">
-          {project.stack.map((tech) => (
-            <span key={tech} className="inline-flex items-center gap-1.5 text-xs text-gray-300 bg-white/[0.04] border border-white/10 rounded-full px-3 py-1.5">
-              {techIcons[tech] || <FaCode className="text-gray-400" />}
-              {tech}
-            </span>
-          ))}
-        </div>
+          <ul className="space-y-2.5 mb-6">
+            {project.highlights.map((h) => (
+              <li key={h} className="flex items-start gap-2.5 text-sm text-gray-300">
+                <CheckCircle size={18} weight="fill" className="text-royal shrink-0 mt-0.5" />
+                {h}
+              </li>
+            ))}
+          </ul>
 
-        <div className="flex flex-wrap gap-3">
-          {project.liveLink && (
+          <div className="flex flex-wrap gap-2 mb-7">
+            {project.stack.map((tech) => (
+              <span key={tech} className="inline-flex items-center gap-1.5 text-xs text-gray-300 bg-white/[0.04] border border-white/10 rounded-full px-3 py-1.5 hover:border-white/25 transition-colors">
+                {techIcons[tech] || <FaCode className="text-gray-400" />}
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            {project.liveLink && (
+              <a
+                href={project.liveLink}
+                target="_blank"
+                rel="noreferrer"
+                className="group/btn inline-flex items-center gap-2 bg-royal hover:bg-blue-500 text-white text-sm font-semibold px-6 py-3 rounded-full transition-all shadow-lg shadow-royal/30 hover:shadow-royal/50"
+              >
+                Open live demo <ArrowUpRight weight="bold" className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+              </a>
+            )}
             <a
-              href={project.liveLink}
+              href={project.githubLink}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-royal hover:bg-blue-500 text-white text-sm font-semibold px-5 py-3 rounded-full transition-colors shadow-lg shadow-royal/25"
+              className="inline-flex items-center gap-2 border border-white/15 hover:border-white/40 hover:bg-white/5 text-white text-sm font-semibold px-6 py-3 rounded-full transition-colors"
             >
-              Open live demo <ArrowUpRight weight="bold" />
+              <GithubLogo size={18} weight="fill" /> View code
             </a>
-          )}
-          <a
-            href={project.githubLink}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 border border-white/15 hover:border-white/40 hover:bg-white/5 text-white text-sm font-semibold px-5 py-3 rounded-full transition-colors"
-          >
-            <GithubLogo size={18} weight="fill" /> View code
-          </a>
-        </div>
+          </div>
 
-        {project.demoNote && (
-          <p className="mt-4 flex items-start gap-2 text-xs text-gray-500 leading-relaxed">
-            <Info size={15} className="shrink-0 mt-px" />
-            {project.demoNote}
-          </p>
-        )}
+          {project.demoNote && (
+            <p className="mt-4 flex items-start gap-2 text-xs text-gray-500 leading-relaxed">
+              <Info size={15} className="shrink-0 mt-px" />
+              {project.demoNote}
+            </p>
+          )}
+        </div>
       </div>
     </motion.article>
   );
@@ -241,7 +259,7 @@ const Projects = () => (
         </a>
       </div>
 
-      <div className="space-y-24 md:space-y-32">
+      <div className="space-y-10 md:space-y-14">
         {projects.map((project, index) => (
           <ProjectRow key={project.slug} project={project} index={index} />
         ))}
