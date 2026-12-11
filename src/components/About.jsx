@@ -35,20 +35,32 @@ const About = () => {
           >
             
             <div className="relative z-10 w-full">
+              {/* Who: photo, name, place */}
+              <div className="flex items-center gap-4 mb-5 md:mb-6">
+                <img src="/saad-ahmad-square.webp" alt="Saad Ahmad" width="64" height="64" loading="lazy" className="w-14 h-14 md:w-16 md:h-16 rounded-2xl object-cover ring-4 ring-royal/10" />
+                <div>
+                  <div className="font-serif text-xl md:text-2xl font-bold text-[#0A1128]">Saad Ahmad</div>
+                  <div className="text-xs md:text-sm text-gray-500">Jauharabad, Pakistan · Works remotely</div>
+                </div>
+              </div>
+
               {/* Tags / Chips */}
               <div className="flex flex-wrap gap-2 mb-4 md:mb-6">
                 <span className="flex items-center px-3 py-1 md:px-3.5 md:py-1.5 bg-royal/5 text-royal text-[10px] md:text-[11px] font-bold rounded-full border border-royal/10 tracking-widest uppercase">
                   Full-Stack Developer
                 </span>
                 <span className="flex items-center px-3 py-1 md:px-3.5 md:py-1.5 bg-gray-50 text-gray-600 text-[10px] md:text-[11px] font-bold rounded-full border border-gray-200 tracking-widest uppercase">
-                  BSCS Student
+                  BSCS · 6th semester
+                </span>
+                <span className="flex items-center px-3 py-1 md:px-3.5 md:py-1.5 bg-emerald-50 text-emerald-700 text-[10px] md:text-[11px] font-bold rounded-full border border-emerald-200 tracking-widest uppercase">
+                  Open to work
                 </span>
               </div>
 
               {/* Bio Text: Left aligned, perfect line-height for both mobile & desktop */}
               <div className="font-sans text-[13px] sm:text-[14px] md:text-[15px] text-gray-600 leading-[1.8] md:leading-[1.85] max-w-2xl text-left">
                 <p>
-                  I'm currently studying Computer Science at the <strong className="font-semibold text-gray-900">University of Sargodha</strong>, but most of what I know comes from breaking things, building them again, and learning to code on my own. Based in <strong className="font-semibold text-gray-900">Jauharabad</strong>, I mostly work with <strong className="font-semibold text-gray-900">React</strong> and <strong className="font-semibold text-gray-900">Laravel</strong>, handling both sides of a project to make sure the frontend looks clean and the backend actually works without falling apart. Recently, I've been building custom e-commerce stores, client portals, and experimenting with AI tools. When I'm not coding, I'm probably watching tech videos or exploring new tools.
+                  I'm in my 6th semester of Computer Science at the <strong className="font-semibold text-gray-900">University of Sargodha</strong>, but most of what I know comes from building real things, breaking them, and building them again. I work across the whole stack with <strong className="font-semibold text-gray-900">React</strong>, <strong className="font-semibold text-gray-900">Next.js</strong> and <strong className="font-semibold text-gray-900">Laravel</strong>, so the screens look clean and the backend holds up. This year I shipped an AI content studio, an AI agent that calls customers to confirm orders, a full online store and a client portal, all live on the web.
                 </p>
               </div>
             </div>
@@ -75,9 +87,10 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-1 rounded-[1.5rem] md:rounded-[2rem] overflow-hidden relative p-6 sm:p-8 bg-gradient-to-br from-[#0A1128] via-[#0f1d4a] to-royal text-white shadow-lg"
+            className="lg:col-span-1 flex flex-col rounded-[1.5rem] md:rounded-[2rem] overflow-hidden relative p-6 sm:p-8 bg-gradient-to-br from-[#0A1128] via-[#0f1d4a] to-royal text-white shadow-lg"
           >
             <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+            <div className="relative flex flex-col h-full">
             <span className="relative text-[10px] md:text-xs font-bold tracking-widest uppercase text-blue-200">What I can build for you</span>
             <ul className="relative mt-5 space-y-4">
               {[
@@ -95,6 +108,14 @@ const About = () => {
                 </li>
               ))}
             </ul>
+            <div className="mt-auto pt-6">
+              <div className="pt-5 border-t border-white/15 flex flex-wrap gap-1.5">
+                {['React', 'Next.js', 'Laravel', 'Python', 'PostgreSQL', 'Shopify'].map((t) => (
+                  <span key={t} className="text-[10px] font-semibold text-blue-100 bg-white/10 rounded-full px-2.5 py-1">{t}</span>
+                ))}
+              </div>
+            </div>
+            </div>
           </motion.div>
 
           {/* Box 3 & 4: Stats (Smaller paddings on mobile) */}

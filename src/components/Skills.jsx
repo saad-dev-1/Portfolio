@@ -24,8 +24,10 @@ const Skills = () => {
   ];
 
   const experience = [
-    { year: '2024 - Present', title: 'Full-Stack Developer (Freelance)', description: 'Building scalable web applications and e-commerce platforms using React, Laravel, and MySQL for clients worldwide.' },
-    { year: '2023 - 2024', title: 'Frontend Developer Intern', description: 'Creative Agency. Worked on responsive UI/UX designs and collaborated with backend teams to deliver high-quality websites.' },
+    { year: '2026', title: 'Shipped five products', description: 'Verbena (AI content SaaS), NEXUS (e-commerce), Klient (client portal), Orvello AI (voice agent) and Aangan (Shopify). Each one is live or open source on GitHub.' },
+    { year: '2024 – Present', title: 'Full-Stack Developer (Freelance)', description: 'Building SaaS apps, online stores and AI tools with React, Next.js, Laravel and Python, and deploying them on Vercel with PostgreSQL.' },
+    { year: '2024 – 2028', title: 'BS Computer Science', description: 'University of Sargodha. Currently in the 6th semester, CGPA 3.4.' },
+    { year: '2023', title: 'FSc Pre-Medical', description: 'DPS & IC, Jauharabad. Passed with 92% marks, then switched to computer science.' },
   ];
 
   return (
@@ -61,7 +63,7 @@ const Skills = () => {
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#0f172a] mb-8 md:mb-10">My Journey <br className="hidden md:block"/> So Far</h2>
 
-            <div className="relative border-l-2 border-[#2563EB]/20 ml-2 md:ml-3 space-y-8 md:space-y-12">
+            <div className="relative border-l-2 border-[#2563EB]/20 ml-2 md:ml-3 space-y-7 md:space-y-9">
               {experience.map((exp, index) => (
                 <div key={index} className="relative pl-6 md:pl-10">
                   <div className="absolute -left-[7px] md:-left-[9px] top-1 md:top-1.5 w-3 h-3 md:w-4 md:h-4 rounded-full bg-[#2563EB] border-2 md:border-4 border-[#f8fafc]"></div>

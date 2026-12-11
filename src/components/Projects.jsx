@@ -30,49 +30,6 @@ const techIcons = {
 
 const domain = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
-/** A desktop screenshot in a browser frame, with the phone view over its corner. */
-function Screens({ project }) {
-  return (
-    <div className="relative pb-8 sm:pb-10 sm:pr-10">
-      <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-[#0d1530] shadow-2xl shadow-black/50">
-        <div className="flex items-center gap-2 px-3 sm:px-4 h-8 sm:h-10 bg-[#111a38] border-b border-white/5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-          {project.liveLink && (
-            <span className="ml-3 flex-1 max-w-xs truncate text-[10px] sm:text-xs text-gray-400 bg-white/5 rounded-md px-3 py-1">
-              {domain(project.liveLink)}
-            </span>
-          )}
-          {project.liveLink && (
-            <span className="ml-auto flex items-center gap-1.5 rounded-full bg-green-500/10 border border-green-500/30 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-green-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" /> Live
-            </span>
-          )}
-        </div>
-        <img
-          src={project.images.desktop}
-          alt={`${project.title} on a laptop screen`}
-          width="1600"
-          height="1000"
-          loading="lazy"
-          className="w-full aspect-[16/10] object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-        />
-      </div>
-      <div className="absolute right-0 bottom-0 w-[24%] min-w-[92px] rounded-[1.1rem] sm:rounded-[1.6rem] border-[5px] sm:border-[7px] border-[#05091a] bg-[#05091a] shadow-2xl shadow-black/60 overflow-hidden">
-        <img
-          src={project.images.mobile}
-          alt={`${project.title} on a phone`}
-          width="600"
-          height="1298"
-          loading="lazy"
-          className="w-full aspect-[9/19.5] object-cover object-top rounded-[0.8rem] sm:rounded-[1.1rem]"
-        />
-      </div>
-    </div>
-  );
-}
-
 /** Orvello has no public demo, so it shows what a confirmation call looks like. */
 function CallVisual() {
   const lines = [
@@ -130,6 +87,102 @@ function CallVisual() {
   );
 }
 
+/** What the merchant sees once the calls are done (desktop only, to fill the stage). */
+function OrderQueue() {
+  const rows = [
+    ['#1042', 'Ayesha K.', 'Rs 4,850', 'Confirmed', 'text-emerald-300 bg-emerald-400/10 border-emerald-400/30'],
+    ['#1041', 'Bilal R.', 'Rs 2,300', 'Address fixed', 'text-sky-300 bg-sky-400/10 border-sky-400/30'],
+    ['#1040', 'Unknown', 'Rs 7,990', 'Cancelled', 'text-rose-300 bg-rose-400/10 border-rose-400/30'],
+  ];
+  return (
+    <div className="rounded-2xl border border-white/10 bg-[#0a1128]/90 shadow-2xl shadow-black/50 overflow-hidden">
+      <div className="flex items-center justify-between px-5 py-3 border-b border-white/5">
+        <span className="text-xs font-semibold text-white">Today's COD orders</span>
+        <span className="text-[10px] uppercase tracking-widest text-gray-500">Updated by the agent</span>
+      </div>
+      {rows.map(([id, name, total, status, tone]) => (
+        <div key={id} className="grid grid-cols-[44px_1fr_auto] sm:grid-cols-[60px_1fr_auto_auto] items-center gap-3 sm:gap-4 px-4 sm:px-5 py-2.5 border-b last:border-b-0 border-white/5 text-[13px]">
+          <span className="text-gray-500 font-mono text-xs">{id}</span>
+          <span className="text-gray-300">{name}</span>
+          <span className="hidden sm:inline text-gray-400 text-xs">{total}</span>
+          <span className={`text-[10px] font-bold uppercase tracking-wider border rounded-full px-2.5 py-0.5 ${tone}`}>{status}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** A browser window whose screenshot fills whatever height the tile has. */
+function Browser({ src, alt, url, live = false, label, accent, className = '' }) {
+  return (
+    <div className={`relative flex flex-col rounded-xl overflow-hidden border border-white/15 bg-[#0d1530] shadow-[0_25px_50px_-15px_rgba(0,0,0,0.8)] ${className}`}>
+      <div className="shrink-0 flex items-center gap-1.5 h-6 sm:h-8 px-2.5 sm:px-3 bg-[#111a38] border-b border-white/5">
+        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#FF5F57]" />
+        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#FEBC2E]" />
+        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#28C840]" />
+        {url && <span className="ml-2 min-w-0 max-w-[55%] truncate text-[8px] sm:text-[10px] text-gray-400 bg-white/5 rounded px-2 py-px sm:py-0.5">{url}</span>}
+        {label && (
+          <span className="ml-2 truncate rounded-full px-2 py-px text-[7px] sm:text-[9px] font-bold uppercase tracking-widest text-white" style={{ background: accent }}>
+            {label}
+          </span>
+        )}
+        {live && (
+          <span className="ml-auto flex items-center gap-1 rounded-full bg-green-500/10 border border-green-500/30 px-1.5 sm:px-2 py-px text-[7px] sm:text-[9px] font-bold uppercase tracking-widest text-green-300">
+            <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-green-400 animate-pulse" /> Live
+          </span>
+        )}
+      </div>
+      <div className="relative flex-1 min-h-0 overflow-hidden">
+        <img src={src} alt={alt} width="1600" height="1000" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-left-top transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The project's stage, a bento of real screens: the site on top, a second
+ * screen and the phone view below. The tiles always fill the whole column.
+ */
+function Stage({ project }) {
+  const { images, accent } = project;
+  return (
+    <div
+      className="relative h-full rounded-[1.25rem] sm:rounded-[1.75rem] overflow-hidden border border-white/10 p-2.5 sm:p-4"
+      style={{ background: `radial-gradient(110% 80% at 15% 0%, ${accent}40, transparent 60%), radial-gradient(90% 70% at 100% 100%, ${accent}30, transparent 60%), #0b1331` }}
+    >
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" aria-hidden />
+
+      {images ? (
+        <div className="relative h-full min-h-[340px] sm:min-h-[520px] lg:min-h-0 grid grid-cols-[1fr_0.36fr] grid-rows-[1.25fr_1fr] gap-2.5 sm:gap-4">
+          <Browser
+            className="col-span-2"
+            src={images.desktop}
+            alt={`${project.title} home page`}
+            url={project.liveLink ? domain(project.liveLink) : null}
+            live={Boolean(project.liveLink)}
+          />
+          <Browser src={images.extra} alt={`${project.title}: ${images.extraLabel}`} label={images.extraLabel} accent={accent} />
+          <div className="relative rounded-xl sm:rounded-2xl border-[3px] sm:border-[5px] border-[#05091a] bg-[#05091a] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.9)] overflow-hidden">
+            <img
+              src={images.mobile}
+              alt={`${project.title} on a phone`}
+              width="600"
+              height="1298"
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover object-top rounded-lg sm:rounded-xl transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
+            />
+          </div>
+        </div>
+      ) : (
+        <div className="relative h-full flex flex-col justify-center gap-4 max-w-[560px] mx-auto">
+          <CallVisual />
+          <OrderQueue />
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ProjectRow({ project, index }) {
   const flip = index % 2 === 1;
   const number = String(index + 1).padStart(2, '0');
@@ -140,7 +193,7 @@ function ProjectRow({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.05] via-white/[0.02] to-transparent p-5 sm:p-8 lg:p-10 overflow-hidden hover:border-royal/40 transition-colors duration-500"
+      className="group relative rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.05] via-white/[0.02] to-transparent p-3 sm:p-6 lg:p-7 overflow-hidden hover:border-royal/40 transition-colors duration-500"
     >
       {/* Big faded number and a glow that wakes up on hover */}
       <span className={`absolute -bottom-12 ${flip ? 'left-4' : 'right-4'} font-serif font-bold text-[9rem] sm:text-[12rem] leading-none text-white/[0.03] select-none pointer-events-none`} aria-hidden>
@@ -148,12 +201,12 @@ function ProjectRow({ project, index }) {
       </span>
       <div className={`absolute -bottom-32 ${flip ? '-right-32' : '-left-32'} w-96 h-96 rounded-full bg-royal/0 group-hover:bg-royal/15 blur-[100px] transition-colors duration-700 pointer-events-none`} aria-hidden />
 
-      <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-stretch">
         <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
-          {project.images ? <Screens project={project} /> : <CallVisual />}
+          <Stage project={project} />
         </div>
 
-        <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
+        <div className={`lg:col-span-5 self-center px-2 pb-4 sm:px-3 lg:px-3 lg:py-5 ${flip ? 'lg:order-1' : ''}`}>
           <div className="flex items-center gap-3 mb-3">
             <span className="font-serif text-xl text-royal">{number}</span>
             <span className="h-px w-8 bg-royal/40" />

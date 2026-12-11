@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { FaGithub, FaInstagram, FaFacebookF, FaWhatsapp } from 'react-icons/fa6';
 import { ArrowRight, DownloadSimple } from '@phosphor-icons/react';
 import { projects } from '../data/projects';
@@ -17,15 +17,15 @@ const stats = [
   { value: '100%', label: 'Code on GitHub' },
 ];
 
-const roles = ['React & Laravel apps', 'Shopify stores', 'AI tools & agents', 'Dashboards & APIs'];
+const roles = ['React & Laravel apps', 'E-commerce stores', 'AI tools & agents', 'Dashboards & APIs'];
 
 // Cycles through what I build, one phrase every few seconds.
 function RotatingRole() {
   const [i, setI] = useState(0);
   const [width, setWidth] = useState('auto');
   const measure = useRef(null);
+  const still = useReducedMotion();
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => setI((n) => (n + 1) % roles.length), 2600);
     return () => clearInterval(t);
   }, []);
@@ -36,16 +36,16 @@ function RotatingRole() {
     <motion.span
       animate={{ width }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="relative inline-block overflow-hidden align-bottom text-left text-blue-300 md:text-white font-normal"
+      className="relative inline-block overflow-hidden align-bottom text-left text-white font-normal"
     >
       {/* invisible copy of the current phrase sets the height and the target width */}
       <span ref={measure} className="invisible whitespace-nowrap">{roles[i]}</span>
       <AnimatePresence initial={false}>
         <motion.span
           key={roles[i]}
-          initial={{ y: '100%', opacity: 0 }}
+          initial={{ y: still ? 0 : '100%', opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: '-100%', opacity: 0 }}
+          exit={{ y: still ? 0 : '-100%', opacity: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="absolute left-0 top-0 whitespace-nowrap"
         >
