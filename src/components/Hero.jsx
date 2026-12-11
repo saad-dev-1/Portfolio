@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { FaGithub, FaInstagram, FaFacebookF, FaWhatsapp } from 'react-icons/fa6';
 import { ArrowRight, DownloadSimple } from '@phosphor-icons/react';
@@ -17,33 +17,42 @@ const stats = [
   { value: '100%', label: 'Code on GitHub' },
 ];
 
-const roles = ['React & Laravel apps', 'Online stores', 'AI tools & agents', 'Dashboards & APIs'];
+const roles = ['React & Laravel apps', 'Shopify stores', 'AI tools & agents', 'Dashboards & APIs'];
 
 // Cycles through what I build, one phrase every few seconds.
 function RotatingRole() {
   const [i, setI] = useState(0);
+  const [width, setWidth] = useState('auto');
+  const measure = useRef(null);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => setI((n) => (n + 1) % roles.length), 2600);
     return () => clearInterval(t);
   }, []);
+  useLayoutEffect(() => {
+    if (measure.current) setWidth(measure.current.offsetWidth);
+  }, [i]);
   return (
-    <span className="relative inline-grid justify-items-center md:justify-items-start overflow-hidden align-bottom text-white font-normal">
-      {/* invisible longest phrase keeps the width steady */}
-      <span className="invisible col-start-1 row-start-1 whitespace-nowrap">React &amp; Laravel apps</span>
-      <AnimatePresence mode="wait" initial={false}>
+    <motion.span
+      animate={{ width }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="relative inline-block overflow-hidden align-bottom text-left text-blue-300 md:text-white font-normal"
+    >
+      {/* invisible copy of the current phrase sets the height and the target width */}
+      <span ref={measure} className="invisible whitespace-nowrap">{roles[i]}</span>
+      <AnimatePresence initial={false}>
         <motion.span
           key={roles[i]}
           initial={{ y: '100%', opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: '-100%', opacity: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="col-start-1 row-start-1 whitespace-nowrap"
+          className="absolute left-0 top-0 whitespace-nowrap"
         >
           {roles[i]}
         </motion.span>
       </AnimatePresence>
-    </span>
+    </motion.span>
   );
 }
 
@@ -119,10 +128,10 @@ const Hero = () => {
           initial={{ scale: 1.12, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.4, ease: 'easeOut' }}
-          className="w-full h-[72%] object-cover object-[50%_18%]"
+          className="w-full h-[78%] object-cover object-[50%_18%] [@media(max-height:700px)]:h-[70%] [@media(max-height:700px)]:object-[50%_8%] [mask-image:linear-gradient(to_bottom,#000_55%,transparent_100%)]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A1128]/50 via-transparent to-transparent h-40" />
-        <div className="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-[#0A1128] via-[#0A1128] via-55% to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#0A1128] via-[#0A1128]/95 via-50% to-transparent" />
       </div>
 
       {/* ===== Desktop light and grid ===== */}
@@ -137,7 +146,7 @@ const Hero = () => {
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-6 xl:gap-10 items-center">
           {/* Words */}
           <div className="text-center md:text-left flex flex-col items-center md:items-start">
-            <motion.div {...rise(0)} className="md:hidden mb-5">
+            <motion.div {...rise(0)} className="md:hidden mb-4">
               <AvailableBadge />
             </motion.div>
 
@@ -160,7 +169,7 @@ const Hero = () => {
               Full-Stack Developer <span className="text-royal mx-2">|</span> <RotatingRole />
             </motion.p>
 
-            <motion.p {...rise(3)} className="mt-4 md:mt-5 text-sm sm:text-base lg:text-[17px] text-gray-400 leading-relaxed max-w-md lg:max-w-xl">
+            <motion.p {...rise(3)} className="mt-4 md:mt-5 [@media(max-width:767px)_and_(max-height:700px)]:hidden text-sm sm:text-base lg:text-[17px] text-gray-400 leading-relaxed max-w-md lg:max-w-xl">
               I build web apps, online stores and AI tools that businesses actually use, from the first screen to the
               server. Every project below is live: open it, click around, read the code.
             </motion.p>
